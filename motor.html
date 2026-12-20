@@ -32,18 +32,9 @@
 
   <main class="contenido">
 <section class="bloque" id="enunciado">
-  <h2>Enunciado</h2>
 
   <h3 style="margin-top:0">El equipo de prácticas ALECOP MV-541</h3>
-  <p>Con el objetivo de utilizar equipos físicos que faciliten la comprensión de los conocimientos adquiridos
-  durante la asignatura, en las sesiones de prácticas se utiliza un equipo didáctico de un motor con
-  características similares a los utilizados en procesos industriales reales. El equipo de prácticas MV-541
-  (Figura 1) consta de dos partes: la maqueta, en la cual se incluye el motor, y el sistema modular de control.</p>
-
-  <figure>
-    <img src="img/equipo-mv541.jpg" alt="Equipo de prácticas ALECOP MV-541: sistema modular de control en la parte superior y maqueta del motor con sus elementos numerados en la parte inferior">
-    <figcaption>Figura 1. Equipo de prácticas MV-541.</figcaption>
-  </figure>
+  <p>El equipo de prácticas MV-541 consta de dos partes: la maqueta, en la cual se incluye el motor, y el sistema modular de control.</p>
 
   <p>La maqueta incluye, entre otros, los siguientes elementos:</p>
   <ul>
@@ -55,33 +46,30 @@
     <li>Tacómetro empleado como sensor de velocidad (6) y su salida en el panel frontal (10).</li>
   </ul>
 
-  <h3>Objetivos</h3>
+  <figure>
+    <img src="img/equipo-mv541.jpg" alt="Equipo de prácticas ALECOP MV-541: sistema modular de control en la parte superior y maqueta del motor con sus elementos numerados en la parte inferior">
+  </figure>
 
+  <p>El objetivo de esta práctica es diseñar e implementar un controlador de posición para el motor de corriente continua de la maqueta ALECOP MV-541.</p>
+
+  <h3 Enunciado </h3>
+  
   <div class="enunciado">
-    
-    <p>El objetivo de esta práctica es diseñar e implementar un controlador de posición para el motor de
-    corriente continua de la maqueta ALECOP MV-541. Se pide:</p>
     <ol>
-      <li><strong>Modelado.</strong> Identificar de forma experimental la función de transferencia que relaciona
+      <li><strong> Identificación del sistema.</strong> Identificar de forma experimental la función de transferencia que relaciona
       la velocidad angular del motor con la tensión aplicada, y validar el modelo mediante un nuevo ensayo.
       A partir de este modelo, deducir la función de transferencia correspondiente a la posición angular del motor.</li>
-      <li><strong>Diseño.</strong> Diseñar un controlador de posición del motor que proporcione una sobreoscilación
+      <li><strong>Diseño del controlador.</strong> Diseñar un controlador de posición del motor tipo PID  que proporcione una sobreoscilación
       del 20&nbsp;%, un tiempo de establecimiento de 0,5&nbsp;s y error nulo en régimen permanente ante referencias
       constantes.</li>
       <li><strong>Implementación y validación.</strong> Implementar el controlador en Simulink y validar
       experimentalmente el cumplimiento de las especificaciones de diseño.</li>
     </ol>
   </div>
-<p>La práctica recorre el ciclo completo de diseño de un sistema de control: se parte de un sistema físico
-  real, cuyo modelo se obtiene a partir de ensayos experimentales; se traducen las especificaciones de la
-  respuesta temporal en una ubicación deseada de los polos de lazo cerrado; se calcula analíticamente el
-  controlador mediante el método de cancelación de polos y, por último, se comprueba sobre la maqueta que el
-  sistema controlado cumple las especificaciones, analizando las diferencias entre el comportamiento simulado
-  y el real.</p>
 </section>
 
 <section class="bloque" id="motor">
-  <h2><span class="num">1</span>El motor de corriente continua ALECOP MV-541</h2>
+  <h2><span class="num">1</span>Identificación del sistema</h2>
 
   <p>La maqueta ALECOP MV-541 incorpora un motor de corriente continua controlado por inducido, cuyo rango
   de trabajo va de −10&nbsp;V a 10&nbsp;V. La maqueta dispone de un tacómetro, que proporciona una tensión

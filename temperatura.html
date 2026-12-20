@@ -3,46 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Práctica 1 · Control de temperatura</title>
+  <title>Control de temperatura · Prácticas de Control</title>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-
-<header class="cabecera">
+<header class="barra">
   <div class="interior">
-    <a href="index.html"><img src="img/logo-uma.png" alt="Universidad de Málaga"></a>
+    <a class="marca" href="index.html">
+      <img src="img/logo-uma.png" alt="Universidad de Málaga">
+      <span class="sep"></span>
+      <span class="nombre-web">Prácticas de Control</span>
+    </a>
     <nav>
       <a href="index.html">Inicio</a>
-      <a href="temperatura.html">Práctica 1</a>
-      <a href="motor.html">Práctica 2</a>
+      <a href="temperatura.html" class="activo">Control de temperatura</a>
+      <a href="motor.html">Control de posición</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="etiqueta">Práctica 1</div>
-  <h1>Control de temperatura</h1>
-  <div class="enunciado">
-    <div class="titulo-caja">Enunciado</div>
-    <p>El objetivo de esta práctica es diseñar e implementar un controlador para el sistema térmico de la
-    plataforma TCLab. Se pide:</p>
-    <ol>
-      <li>Identificar experimentalmente una función de transferencia de primer orden del sistema térmico en
-      torno a un punto de operación de 40&nbsp;ºC y validar el modelo mediante un nuevo ensayo.</li>
-      <li>Diseñar un controlador PI que proporcione un comportamiento de primer orden en lazo cerrado con una
-      constante de tiempo igual al 60&nbsp;% de la de lazo abierto y error nulo en régimen permanente ante
-      referencias constantes.</li>
-      <li>Implementar el controlador en MATLAB y validar experimentalmente el cumplimiento de las
-      especificaciones de diseño.</li>
-    </ol>
+<section class="heroe compacto">
+  <div class="interior">
+    <div class="migas"><a href="index.html">Inicio</a> › Práctica 1</div>
+    <h1>Control de temperatura</h1>
+    <p>Diseño e implementación de un controlador PI para el sistema térmico de la plataforma TCLab.</p>
+    <div class="chips">
+      <span class="chip">Punto de operación: 40 ºC</span>
+      <span class="chip">τ<sub>bc</sub> = 60 % τ<sub>la</sub></span>
+      <span class="chip">Error nulo</span>
+    </div>
   </div>
-  <div class="hueco"><strong>En preparación</strong>El desarrollo de esta práctica se añadirá próximamente.</div>
+</section>
+
+<main class="seccion">
+  <div class="bloque">
+    <div class="enunciado">
+      <div class="titulo-caja">Enunciado</div>
+      <p>El objetivo de esta práctica es diseñar e implementar un controlador para el sistema térmico de la
+      plataforma TCLab. Se pide:</p>
+      <ol>
+        <li>Identificar experimentalmente una función de transferencia de primer orden del sistema térmico en
+        torno a un punto de operación de 40&nbsp;ºC y validar el modelo mediante un nuevo ensayo.</li>
+        <li>Diseñar un controlador PI que proporcione un comportamiento de primer orden en lazo cerrado con una
+        constante de tiempo igual al 60&nbsp;% de la de lazo abierto y error nulo en régimen permanente ante
+        referencias constantes.</li>
+        <li>Implementar el controlador en MATLAB y validar experimentalmente el cumplimiento de las
+        especificaciones de diseño.</li>
+      </ol>
+    </div>
+    <div class="hueco"><strong>En preparación</strong>El desarrollo de esta práctica se añadirá próximamente.</div>
+  </div>
 </main>
 
 <footer class="pie">
   <div class="interior">
-    <span>Irene Rivas Blanco · Universidad de Málaga</span>
-    <span class="marca">Práctica 1</span>
+    <span>Prácticas de Control · Dpto. de Ingeniería de Sistemas y Automática · Universidad de Málaga</span>
+    <span>Irene Rivas Blanco</span>
   </div>
 </footer>
 

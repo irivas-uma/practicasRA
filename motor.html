@@ -3,35 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Práctica 2 · Control de posición de un motor de corriente continua</title>
+  <title>Control de posición de un motor · Prácticas de Control</title>
   <link rel="stylesheet" href="css/estilo.css">
   <script>
-    window.MathJax = {
-      tex: { tags: 'ams', inlineMath: [['\\(', '\\)']] },
-      chtml: { scale: 1.0 }
-    };
+    window.MathJax = { tex: { tags: 'ams', inlineMath: [['\\(', '\\)']] } };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
-
-<header class="cabecera">
+<header class="barra">
   <div class="interior">
-    <a href="index.html"><img src="img/logo-uma.png" alt="Universidad de Málaga"></a>
+    <a class="marca" href="index.html">
+      <img src="img/logo-uma.png" alt="Universidad de Málaga">
+      <span class="sep"></span>
+      <span class="nombre-web">Prácticas de Control</span>
+    </a>
     <nav>
       <a href="index.html">Inicio</a>
-      <a href="temperatura.html">Práctica 1</a>
-      <a href="motor.html">Práctica 2</a>
+      <a href="temperatura.html">Control de temperatura</a>
+      <a href="motor.html" class="activo">Control de posición</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="etiqueta">Práctica 2</div>
-  <h1>Control de posición de un motor de corriente continua</h1>
+<section class="heroe compacto">
+  <div class="interior">
+    <div class="migas"><a href="index.html">Inicio</a> › Práctica 2</div>
+    <h1>Control de posición de un motor de corriente continua</h1>
+    <p>Identificación del motor de la maqueta ALECOP MV-541 por el método de la tangente y diseño de un
+    controlador de posición por cancelación de polos.</p>
+    <div class="chips">
+      <span class="chip">Sobreoscilación: 20 %</span>
+      <span class="chip">Tiempo de establecimiento: 0,5 s</span>
+      <span class="chip">Error nulo ante escalón</span>
+      <span class="chip">MATLAB / Simulink</span>
+    </div>
+  </div>
+</section>
+
+<div class="disposicion">
+  <nav class="indice">
+    <div class="titulo-indice">En esta página</div>
+    <ol>
+      <li class="sin-num"><a href="#enunciado">Enunciado</a></li>
+      <li><a href="#motor">El motor de corriente continua ALECOP MV-541</a></li>
+      <li><a href="#identificacion">Identificación del modelo en velocidad: método de la tangente</a></li>
+      <li><a href="#posicion">Modelo del motor en posición</a></li>
+      <li><a href="#especificaciones">Análisis de especificaciones</a></li>
+      <li><a href="#diseno">Diseño del controlador por cancelación de polos</a></li>
+      <li><a href="#implementacion">Implementación en Simulink y validación experimental</a></li>
+    </ol>
+  </nav>
+
+  <main class="contenido">
+<section class="bloque" id="enunciado">
+  <h2>Enunciado</h2>
 
   <div class="enunciado">
-    <div class="titulo-caja">Enunciado</div>
+    
     <p>El objetivo de esta práctica es diseñar e implementar un controlador de posición para el motor de
     corriente continua de la maqueta ALECOP MV-541. Se pide:</p>
     <ol>
@@ -45,28 +74,16 @@
       experimentalmente el cumplimiento de las especificaciones de diseño.</li>
     </ol>
   </div>
-
-  <p>La práctica recorre el ciclo completo de diseño de un sistema de control: se parte de un sistema físico
+<p>La práctica recorre el ciclo completo de diseño de un sistema de control: se parte de un sistema físico
   real, cuyo modelo se obtiene a partir de ensayos experimentales; se traducen las especificaciones de la
   respuesta temporal en una ubicación deseada de los polos de lazo cerrado; se calcula analíticamente el
   controlador mediante el método de cancelación de polos y, por último, se comprueba sobre la maqueta que el
   sistema controlado cumple las especificaciones, analizando las diferencias entre el comportamiento simulado
   y el real.</p>
+</section>
 
-  <nav class="indice">
-    <div class="titulo-caja">Contenido</div>
-    <ol>
-      <li><a href="#motor">El motor de corriente continua ALECOP MV-541</a></li>
-      <li><a href="#identificacion">Identificación del modelo en velocidad: método de la tangente</a></li>
-      <li><a href="#posicion">Modelo del motor en posición</a></li>
-      <li><a href="#especificaciones">Análisis de especificaciones</a></li>
-      <li><a href="#diseno">Diseño del controlador por cancelación de polos</a></li>
-      <li><a href="#implementacion">Implementación en Simulink y validación experimental</a></li>
-    </ol>
-  </nav>
-
-  <!-- ================================================================== -->
-  <h2 id="motor"><span class="num">1</span>El motor de corriente continua ALECOP MV-541</h2>
+<section class="bloque" id="motor">
+  <h2><span class="num">1</span>El motor de corriente continua ALECOP MV-541</h2>
 
   <p>La maqueta ALECOP MV-541 incorpora un motor de corriente continua controlado por inducido, cuyo rango
   de trabajo va de −10&nbsp;V a 10&nbsp;V. La maqueta dispone de un tacómetro, que proporciona una tensión
@@ -117,18 +134,19 @@
   <p>donde</p>
 
   <div class="ecuacion">
-  \begin{equation}
-    K_m = \frac{k_t}{R_a b_m + k_t k_m} \qquad \text{(ganancia del motor)}, \qquad
-    T_m = \frac{R_a J_m}{R_a b_m + k_t k_m} \qquad \text{(constante de tiempo del motor)}.
-  \end{equation}
+  \begin{align}
+    K_m &= \frac{k_t}{R_a b_m + k_t k_m} && \text{(ganancia del motor)} \\
+    T_m &= \frac{R_a J_m}{R_a b_m + k_t k_m} && \text{(constante de tiempo del motor)}
+  \end{align}
   </div>
 
   <p>Este modelo es lineal, mientras que el motor real presenta una zona muerta en torno a 0&nbsp;V, debida
   principalmente al rozamiento estático, y una zona de saturación para tensiones elevadas. Por ello, el modelo
   se identifica en torno a un punto de operación situado en la zona lineal de funcionamiento del motor.</p>
+</section>
 
-  <!-- ================================================================== -->
-  <h2 id="identificacion"><span class="num">2</span>Identificación del modelo en velocidad: método de la tangente</h2>
+<section class="bloque" id="identificacion">
+  <h2><span class="num">2</span>Identificación del modelo en velocidad: método de la tangente</h2>
 
   <p>Para identificar los parámetros \(K_m\) y \(T_m\) se realiza un ensayo en torno a un punto de operación de
   la zona lineal. El motor se alimenta con una tensión constante de 3&nbsp;V durante 2&nbsp;s, de forma que
@@ -191,8 +209,8 @@
     <tbody>
       <tr><td>\(e_a(0)\)</td><td>Tensión en el punto de operación</td><td>3 V</td></tr>
       <tr><td>\(\Delta E_a\)</td><td>Amplitud del escalón</td><td>2 V</td></tr>
-      <tr><td>\(K_m\)</td><td>Ganancia estática</td><td><em>pendiente</em></td></tr>
-      <tr><td>\(T_m\)</td><td>Constante de tiempo</td><td><em>pendiente</em></td></tr>
+      <tr><td>\(K_m\)</td><td>Ganancia estática</td><td class="pendiente">pendiente</td></tr>
+      <tr><td>\(T_m\)</td><td>Constante de tiempo</td><td class="pendiente">pendiente</td></tr>
     </tbody>
   </table>
   </div>
@@ -208,9 +226,10 @@
     <strong>Hueco para gráfica de MATLAB</strong>
     Ensayo de validación: velocidad medida frente a la respuesta del modelo identificado
   </div>
+</section>
 
-  <!-- ================================================================== -->
-  <h2 id="posicion"><span class="num">3</span>Modelo del motor en posición</h2>
+<section class="bloque" id="posicion">
+  <h2><span class="num">3</span>Modelo del motor en posición</h2>
 
   <p>La posición angular del eje es la integral de su velocidad de giro, \(\theta(t) = \int \omega_m(t)\,dt\).
   Por tanto, la función de transferencia entre la tensión aplicada y la posición se obtiene añadiendo un
@@ -234,41 +253,41 @@
     de la ecuación \eqref{eq:Gp} debe expresarse en las unidades de las señales medidas, incluyendo la
     relación entre las constantes del tacómetro y del potenciómetro.</p>
   </div>
+</section>
 
-  <!-- ================================================================== -->
-  <h2 id="especificaciones"><span class="num">4</span>Análisis de especificaciones</h2>
+<section class="bloque" id="especificaciones">
+  <h2><span class="num">4</span>Análisis de especificaciones</h2>
 
   <p>Las especificaciones de la respuesta transitoria se definen tomando como referencia un sistema de segundo
   orden subamortiguado en lazo cerrado:</p>
 
   <div class="ecuacion">
-  \begin{equation}
-    G_{bc}(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2},
-    \qquad s_{1,2} = -\zeta\omega_n \pm j\,\omega_n\sqrt{1-\zeta^2} = -\sigma \pm j\,\omega_d
-    \label{eq:Gbc}
-  \end{equation}
+  \begin{gather}
+    G_{bc}(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2} \label{eq:Gbc} \\
+    s_{1,2} = -\zeta\omega_n \pm j\,\omega_n\sqrt{1-\zeta^2} = -\sigma \pm j\,\omega_d
+  \end{gather}
   </div>
 
   <h3>Sobreoscilación</h3>
   <p>La sobreoscilación depende únicamente del factor de amortiguamiento:</p>
   <div class="ecuacion">
-  \begin{equation}
+  \begin{gather}
     M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}
     \quad\Longrightarrow\quad
-    \zeta = \frac{-\ln M_p}{\sqrt{\pi^2 + \ln^2 M_p}} = \frac{-\ln 0{,}2}{\sqrt{\pi^2 + \ln^2 0{,}2}} \approx 0{,}456
-  \end{equation}
+    \zeta = \frac{-\ln M_p}{\sqrt{\pi^2 + \ln^2 M_p}} \\
+    \zeta = \frac{-\ln 0{,}2}{\sqrt{\pi^2 + \ln^2 0{,}2}} \approx 0{,}456 \notag
+  \end{gather}
   </div>
 
   <h3>Tiempo de establecimiento</h3>
   <p>Con el criterio del 2&nbsp;%, el tiempo de establecimiento fija la parte real de los polos dominantes:</p>
   <div class="ecuacion">
-  \begin{equation}
+  \begin{gather}
     t_s \approx \frac{4}{\sigma} = \frac{4}{\zeta\omega_n}
     \quad\Longrightarrow\quad
-    \sigma = \frac{4}{0{,}5} = 8\ \text{s}^{-1},
-    \qquad
-    \omega_n = \frac{\sigma}{\zeta} \approx 17{,}55\ \text{rad/s}
-  \end{equation}
+    \sigma = \frac{4}{0{,}5} = 8\ \text{s}^{-1} \\
+    \omega_n = \frac{\sigma}{\zeta} \approx 17{,}55\ \text{rad/s} \notag
+  \end{gather}
   </div>
 
   <p>Los polos de lazo cerrado deseados son, por tanto:</p>
@@ -284,10 +303,10 @@
   especificación se cumple sin necesidad de añadir acción integral en el controlador, siempre que este no
   introduzca un cero en el origen:</p>
   <div class="ecuacion">
-  \begin{equation}
-    e_{ss} = \lim_{s\to 0} \frac{1}{1 + G_c(s)G_p(s)} = \frac{1}{1 + K_p} = 0,
-    \qquad K_p = \lim_{s\to 0} G_c(s)G_p(s) = \infty
-  \end{equation}
+  \begin{gather}
+    e_{ss} = \lim_{s\to 0} \frac{1}{1 + G_c(s)G_p(s)} = \frac{1}{1 + K_{\text{pos}}} = 0 \\
+    K_{\text{pos}} = \lim_{s\to 0} G_c(s)G_p(s) = \infty \notag
+  \end{gather}
   </div>
 
   <div class="tabla-wrap">
@@ -302,9 +321,10 @@
     </tbody>
   </table>
   </div>
+</section>
 
-  <!-- ================================================================== -->
-  <h2 id="diseno"><span class="num">5</span>Diseño del controlador por cancelación de polos</h2>
+<section class="bloque" id="diseno">
+  <h2><span class="num">5</span>Diseño del controlador por cancelación de polos</h2>
 
   <h3>Limitación del controlador proporcional</h3>
   <p>Con un controlador proporcional \(G_c(s) = K_p\), la ecuación característica de lazo cerrado resulta:</p>
@@ -400,15 +420,16 @@
     <thead><tr><th>Parámetro</th><th>Expresión</th><th>Valor</th></tr></thead>
     <tbody>
       <tr><td>\(T_f\)</td><td>\(1/(2\sigma)\)</td><td>0,0625 s</td></tr>
-      <tr><td>\(K_c = P\)</td><td>\(\omega_n^2 T_f / K_m\)</td><td><em>pendiente de \(K_m\)</em></td></tr>
-      <tr><td>\(D\)</td><td>\(K_c (T_m - T_f)\)</td><td><em>pendiente de \(K_m, T_m\)</em></td></tr>
+      <tr><td>\(K_c = P\)</td><td>\(\omega_n^2 T_f / K_m\)</td><td class="pendiente">pendiente de \(K_m\)</td></tr>
+      <tr><td>\(D\)</td><td>\(K_c (T_m - T_f)\)</td><td class="pendiente">pendiente de \(K_m, T_m\)</td></tr>
       <tr><td>\(N\)</td><td>\(1/T_f\)</td><td>16 rad/s</td></tr>
     </tbody>
   </table>
   </div>
 
   <div class="nota">
-    <p><strong>Cancelaciones inexactas.</strong> En la práctica la cancelación nunca es exacta: \(T_m\) se ha
+    <div class="titulo-caja">Cancelaciones inexactas</div>
+    <p> En la práctica la cancelación nunca es exacta: \(T_m\) se ha
     obtenido experimentalmente en torno a un punto de operación, y el motor presenta zona muerta y saturación.
     Como el polo cancelado es estable y relativamente rápido, una pequeña discrepancia da lugar a un polo de
     lazo cerrado adicional muy próximo al cero del controlador, cuya contribución a la respuesta ante cambios
@@ -438,9 +459,10 @@ Gc = Kc*(Tm*s + 1)/(Tf*s + 1);
 Gbc = feedback(Gc*Gp, 1);
 stepinfo(Gbc, 'SettlingTimeThreshold', 0.02)
 step(Gbc), grid on</code></pre>
+</section>
 
-  <!-- ================================================================== -->
-  <h2 id="implementacion"><span class="num">6</span>Implementación en Simulink y validación experimental</h2>
+<section class="bloque" id="implementacion">
+  <h2><span class="num">6</span>Implementación en Simulink y validación experimental</h2>
 
   <p>El controlador se implementa en Simulink según el esquema de control realimentado de la Figura 2. En el
   sistema real, la señal de actuación proporcionada por el controlador se aplica al motor a través de una
@@ -473,9 +495,9 @@ step(Gbc), grid on</code></pre>
     <caption>Tabla 4: Cumplimiento de las especificaciones de diseño.</caption>
     <thead><tr><th>Especificación</th><th>Objetivo</th><th>Simulación</th><th>Sistema real</th></tr></thead>
     <tbody>
-      <tr><td>Sobreoscilación \(M_p\)</td><td>20 %</td><td><em>pendiente</em></td><td><em>pendiente</em></td></tr>
-      <tr><td>Tiempo de establecimiento \(t_s\)</td><td>0,5 s</td><td><em>pendiente</em></td><td><em>pendiente</em></td></tr>
-      <tr><td>Error en régimen permanente</td><td>0</td><td><em>pendiente</em></td><td><em>pendiente</em></td></tr>
+      <tr><td>Sobreoscilación \(M_p\)</td><td>20 %</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
+      <tr><td>Tiempo de establecimiento \(t_s\)</td><td>0,5 s</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
+      <tr><td>Error en régimen permanente</td><td>0</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
     </tbody>
   </table>
   </div>
@@ -484,12 +506,14 @@ step(Gbc), grid on</code></pre>
     <strong>Hueco para vídeo</strong>
     Vídeo del ensayo experimental sobre la maqueta
   </div>
-</main>
+</section>
+  </main>
+</div>
 
 <footer class="pie">
   <div class="interior">
-    <span>Irene Rivas Blanco · Diseño Analítico de Controladores PID</span>
-    <span class="marca">Práctica 2</span>
+    <span>Prácticas de Control · Dpto. de Ingeniería de Sistemas y Automática · Universidad de Málaga</span>
+    <span>Irene Rivas Blanco</span>
   </div>
 </footer>
 

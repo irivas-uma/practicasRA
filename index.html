@@ -3,60 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prácticas de Regulación Automática · Diseño analítico de controladores PID</title>
+  <title>Prácticas de Control</title>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-
-<header class="cabecera">
+<header class="barra">
   <div class="interior">
-    <a href="index.html"><img src="img/logo-uma.png" alt="Universidad de Málaga"></a>
+    <a class="marca" href="index.html">
+      <img src="img/logo-uma.png" alt="Universidad de Málaga">
+      <span class="sep"></span>
+      <span class="nombre-web">Prácticas de Control</span>
+    </a>
     <nav>
-      <a href="index.html">Inicio</a>
-      <a href="temperatura.html">Práctica 1</a>
-      <a href="motor.html">Práctica 2</a>
+      <a href="index.html" class="activo">Inicio</a>
+      <a href="temperatura.html">Control de temperatura</a>
+      <a href="motor.html">Control de posición</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="portada">
-    <div class="concurso">Concurso de acceso al Cuerpo de Profesores Titulares<br>de Universidad de la Universidad de Málaga</div>
-    <div class="titulo-bloque">
-      <h1>Prácticas propuestas.<br>Diseño Analítico de Controladores PID</h1>
-    </div>
-    <div class="subtitulo">Regulación Automática · Departamento de Ingeniería de Sistemas y Automática</div>
-    <div class="autora">Irene Rivas Blanco</div>
-  </section>
+<section class="heroe">
+  <div class="interior">
+    <span class="antetitulo">Regulación Automática · UMA</span>
+    <h1>Prácticas de Control</h1>
+    <p>Del modelo al controlador: identificación experimental de sistemas reales, diseño analítico de
+    controladores PID y validación en el laboratorio con MATLAB y Simulink.</p>
+  </div>
+</section>
 
-  <p>En esta web se recogen las prácticas propuestas para el tema <em>Diseño analítico de controladores PID</em>,
-  junto con su desarrollo teórico y los resultados obtenidos en el laboratorio. En cada práctica, el alumnado
-  identifica experimentalmente el modelo de la planta, diseña un controlador a partir de unas especificaciones
-  de la respuesta temporal en lazo cerrado y valida el diseño, tanto en simulación con MATLAB/Simulink como
-  sobre el sistema real.</p>
+<section class="seccion">
+  <h2>Prácticas</h2>
+  <p class="intro">Cada práctica parte de una planta real del laboratorio, obtiene su modelo a partir de
+  ensayos, diseña un controlador que cumpla unas especificaciones de la respuesta temporal y compara la
+  respuesta simulada con la del sistema real.</p>
 
   <div class="tarjetas">
-    <article class="tarjeta pendiente">
-      <div class="etiqueta">Práctica 1</div>
-      <h2>Control de temperatura</h2>
-      <p>Identificación de un modelo de primer orden del sistema térmico de la plataforma TCLab y diseño de un
-      controlador PI con error nulo en régimen permanente.</p>
-      <a class="boton" href="temperatura.html" aria-disabled="true">Próximamente</a>
-    </article>
-    <article class="tarjeta">
-      <div class="etiqueta">Práctica 2</div>
-      <h2>Control de posición de un motor</h2>
-      <p>Identificación del motor de corriente continua de la maqueta ALECOP MV-541 por el método de la tangente
-      y diseño de un controlador de posición por cancelación de polos.</p>
-      <a class="boton" href="motor.html">Ver práctica</a>
-    </article>
+    <div class="tarjeta temp">
+      <div class="portada-tarjeta"><span>01</span><span>🌡️</span></div>
+      <div class="cuerpo">
+        <span class="etiqueta">Práctica 1</span>
+        <h3>Control de temperatura</h3>
+        <p>Identificación de un modelo de primer orden del sistema térmico de la plataforma TCLab y diseño de un
+        controlador PI con error nulo en régimen permanente.</p>
+        <div class="etiquetas"><span>TCLab</span><span>Primer orden</span><span>PI</span></div>
+        <span class="estado">Próximamente</span>
+      </div>
+    </div>
+    <a class="tarjeta" href="motor.html">
+      <div class="portada-tarjeta"><span>02</span><span>⚙️</span></div>
+      <div class="cuerpo">
+        <span class="etiqueta">Práctica 2</span>
+        <h3>Control de posición de un motor</h3>
+        <p>Identificación del motor de corriente continua de la maqueta ALECOP MV-541 por el método de la tangente
+        y diseño de un controlador de posición por cancelación de polos.</p>
+        <div class="etiquetas"><span>ALECOP MV-541</span><span>Método de la tangente</span><span>Cancelación de polos</span></div>
+        <span class="enlace-flecha">Ver práctica →</span>
+      </div>
+    </a>
   </div>
-</main>
+</section>
+
+<section class="seccion" style="padding-top:0">
+  <h2>Metodología</h2>
+  <p class="intro">Todas las prácticas siguen el mismo ciclo de diseño de un sistema de control.</p>
+  <div class="pasos">
+    <div class="paso"><h4>Identificación</h4><p>Ensayos sobre la planta real para obtener su función de transferencia.</p></div>
+    <div class="paso"><h4>Especificaciones</h4><p>Traducción de los requisitos temporales a polos de lazo cerrado.</p></div>
+    <div class="paso"><h4>Diseño</h4><p>Cálculo analítico de los parámetros del controlador.</p></div>
+    <div class="paso"><h4>Validación</h4><p>Simulación en MATLAB/Simulink y ensayo sobre el sistema real.</p></div>
+  </div>
+</section>
 
 <footer class="pie">
   <div class="interior">
-    <span>Irene Rivas Blanco · Universidad de Málaga</span>
-    <span class="marca">RA</span>
+    <span>Prácticas de Control · Dpto. de Ingeniería de Sistemas y Automática · Universidad de Málaga</span>
+    <span>Irene Rivas Blanco</span>
   </div>
 </footer>
 

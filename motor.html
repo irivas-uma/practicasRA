@@ -25,6 +25,7 @@
 <section class="heroe compacto">
   <div class="interior">
     <h1>Control de posición de un motor de corriente continua</h1>
+    <span class="antetitulo">Regulación Automática</span>
   </div>
 </section>
 
@@ -70,40 +71,8 @@
 
 <section class="bloque" id="motor">
   <h2><span class="num">1</span>Identificación del sistema</h2>
-
-  <p>La maqueta ALECOP MV-541 incorpora un motor de corriente continua controlado por inducido, cuyo rango
-  de trabajo va de −10&nbsp;V a 10&nbsp;V. La maqueta dispone de un tacómetro, que proporciona una tensión
-  proporcional a la velocidad de giro del eje, y de un potenciómetro, que proporciona una tensión proporcional
-  a su posición angular. El motor se alimenta y se monitoriza desde Simulink a través de una tarjeta de
-  adquisición de datos National Instruments PCIe-6321: la tensión de alimentación se aplica mediante una
-  salida analógica y las señales del tacómetro y del potenciómetro se leen mediante entradas analógicas.</p>
-
-  <p>Teniendo en cuenta las partes eléctrica, mecánica y electromecánica que forman un motor de corriente
-  continua controlado por inducido, las ecuaciones que lo modelan son las que se muestran en la Figura 2.</p>
-
-  <figure>
-    <img src="img/modelo-motor-cc.png" alt="Esquema eléctrico y mecánico de un motor de corriente continua controlado por inducido y sus ecuaciones">
-    <figcaption>Figura 2. Modelo de un motor de corriente continua.</figcaption>
-  </figure>
-
-  <div class="ecuacion">
-  \begin{align}
-    e_a(t) &= R_a\, i_a(t) + L_a \frac{d i_a(t)}{dt} + e_m(t) \\
-    J_m\, \ddot{\theta}(t) &= T(t) - b_m\, \dot{\theta}(t) \\
-    e_m(t) &= k_m\, \dot{\theta}(t) \\
-    T(t) &= k_t\, i_a(t)
-  \end{align}
-  </div>
-
-  <p>donde \(e_a\) es la tensión aplicada al inducido, \(i_a\) la corriente de inducido, \(R_a\) y \(L_a\) la
-  resistencia y la inductancia del inducido, \(e_m\) la fuerza contraelectromotriz, \(T\) el par motor,
-  \(J_m\) la inercia del rotor, \(b_m\) el coeficiente de rozamiento viscoso, \(k_m\) la constante de fuerza
-  contraelectromotriz, \(k_t\) la constante de par y \(\theta\) la posición angular del eje, siendo
-  \(\omega_m = \dot{\theta}\) su velocidad de giro.</p>
-
-  <p>Aplicando la transformada de Laplace a las ecuaciones anteriores, y despreciando el valor de la
-  inductancia bajo la suposición de que \(R_a \gg L_a\), la velocidad de salida del motor se obtiene a partir de
-  la tensión de entrada al circuito de armadura mediante una función de transferencia de primer orden:</p>
+  <p>En primer lugar, se realiza un ensayo con el motor para obtener su velocidad de giro \(\omega(t)\) en función de la tensión de alimentación \(e_a(t)\). 
+    Para ello, se aplica al motor una tensión constante de 3 V y, en el instante \(t = 2\) s, se introduce un escalón de 2 V de amplitud, de forma que la tensión pasa de 3 V a 5 V.</p>
 
   <div class="ecuacion">
   \begin{equation}

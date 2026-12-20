@@ -383,6 +383,5 @@ code { font-family: "JetBrains Mono", "Consolas", "DejaVu Sans Mono", Menlo, mon
 }
 .indice li.sin-num { counter-increment: none; }
 .indice li.sin-num a::before { content: none; }
-.disposicion.sin-indice { grid-template-columns: minmax(0, 1fr); max-width: 980px; }
-.heroe.compacto .interior { max-width: 980px; }
+.disposicion.sin-indice { grid-template-columns: minmax(0, 1fr); }
 .barra .interior { justify-content: flex-end; min-height: 60px; }

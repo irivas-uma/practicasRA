@@ -14,6 +14,11 @@
 <body>
 <header class="barra">
   <div class="interior">
+    <div class="marca">
+      <a href="https://www.uma.es/escuela-de-ingenierias-industriales/"><img src="img/logo-eii.png" alt="Escuela de Ingenierías Industriales"></a>
+      <span class="sep"></span>
+      <a href="https://www.uma.es/"><img class="logo-uma" src="img/logo-uma-es.png" alt="Universidad de Málaga (uma.es)"></a>
+    </div>
     <nav>
       <a href="index.html">Inicio</a>
       <a href="temperatura.html">Control de temperatura</a>
@@ -24,7 +29,7 @@
 
 <section class="heroe compacto">
   <div class="interior">
-    <h1>Control de posición de un motor de corriente continua</h1>
+    <h1>Control de Posición de un Motor de CC</h1>
   </div>
 </section>
 
@@ -32,18 +37,9 @@
 
   <main class="contenido">
 <section class="bloque" id="enunciado">
-  <h2>Enunciado</h2>
 
   <h3 style="margin-top:0">El equipo de prácticas ALECOP MV-541</h3>
-  <p>Con el objetivo de utilizar equipos físicos que faciliten la comprensión de los conocimientos adquiridos
-  durante la asignatura, en las sesiones de prácticas se utiliza un equipo didáctico de un motor con
-  características similares a los utilizados en procesos industriales reales. El equipo de prácticas MV-541
-  (Figura 1) consta de dos partes: la maqueta, en la cual se incluye el motor, y el sistema modular de control.</p>
-
-  <figure>
-    <img src="img/equipo-mv541.jpg" alt="Equipo de prácticas ALECOP MV-541: sistema modular de control en la parte superior y maqueta del motor con sus elementos numerados en la parte inferior">
-    <figcaption>Figura 1. Equipo de prácticas MV-541.</figcaption>
-  </figure>
+  <p>El equipo de prácticas MV-541 consta de dos partes: la maqueta, en la cual se incluye el motor, y el sistema modular de control.</p>
 
   <p>La maqueta incluye, entre otros, los siguientes elementos:</p>
   <ul>
@@ -55,457 +51,269 @@
     <li>Tacómetro empleado como sensor de velocidad (6) y su salida en el panel frontal (10).</li>
   </ul>
 
-  <h3>Objetivos</h3>
+  <figure>
+    <img src="img/equipo-mv541.jpg" alt="Equipo de prácticas ALECOP MV-541: sistema modular de control en la parte superior y maqueta del motor con sus elementos numerados en la parte inferior">
+  </figure>
 
+  <p>El objetivo de esta práctica es diseñar e implementar un controlador de posición para el motor de corriente continua de la maqueta ALECOP MV-541.</p>
+
+  <h3>Enunciado</h3>
+  
   <div class="enunciado">
-    
-    <p>El objetivo de esta práctica es diseñar e implementar un controlador de posición para el motor de
-    corriente continua de la maqueta ALECOP MV-541. Se pide:</p>
     <ol>
-      <li><strong>Modelado.</strong> Identificar de forma experimental la función de transferencia que relaciona
+      <li><strong> Identificación del sistema.</strong> Identificar de forma experimental la función de transferencia que relaciona
       la velocidad angular del motor con la tensión aplicada, y validar el modelo mediante un nuevo ensayo.
       A partir de este modelo, deducir la función de transferencia correspondiente a la posición angular del motor.</li>
-      <li><strong>Diseño.</strong> Diseñar un controlador de posición del motor que proporcione una sobreoscilación
-      del 20&nbsp;%, un tiempo de establecimiento de 0,5&nbsp;s y error nulo en régimen permanente ante referencias
+      <li><strong>Diseño del controlador.</strong> Diseñar un controlador de posición del motor que proporcione una sobreoscilación
+      del 10&nbsp;%, un tiempo de establecimiento de 0,5&nbsp;s y error nulo en régimen permanente ante referencias
       constantes.</li>
       <li><strong>Implementación y validación.</strong> Implementar el controlador en Simulink y validar
       experimentalmente el cumplimiento de las especificaciones de diseño.</li>
     </ol>
   </div>
-<p>La práctica recorre el ciclo completo de diseño de un sistema de control: se parte de un sistema físico
-  real, cuyo modelo se obtiene a partir de ensayos experimentales; se traducen las especificaciones de la
-  respuesta temporal en una ubicación deseada de los polos de lazo cerrado; se calcula analíticamente el
-  controlador mediante el método de cancelación de polos y, por último, se comprueba sobre la maqueta que el
-  sistema controlado cumple las especificaciones, analizando las diferencias entre el comportamiento simulado
-  y el real.</p>
 </section>
 
 <section class="bloque" id="motor">
-  <h2><span class="num">1</span>El motor de corriente continua ALECOP MV-541</h2>
+  <h2><span class="num">1</span>Identificación del sistema</h2>
 
-  <p>La maqueta ALECOP MV-541 incorpora un motor de corriente continua controlado por inducido, cuyo rango
-  de trabajo va de −10&nbsp;V a 10&nbsp;V. La maqueta dispone de un tacómetro, que proporciona una tensión
-  proporcional a la velocidad de giro del eje, y de un potenciómetro, que proporciona una tensión proporcional
-  a su posición angular. El motor se alimenta y se monitoriza desde Simulink a través de una tarjeta de
-  adquisición de datos National Instruments PCIe-6321: la tensión de alimentación se aplica mediante una
-  salida analógica y las señales del tacómetro y del potenciómetro se leen mediante entradas analógicas.</p>
-
-  <p>Teniendo en cuenta las partes eléctrica, mecánica y electromecánica que forman un motor de corriente
-  continua controlado por inducido, las ecuaciones que lo modelan son las que se muestran en la Figura 2.</p>
+  <p>En primer lugar, se realiza un ensayo con el motor para obtener su velocidad de giro \(\omega(t)\) en función de la tensión de alimentación \(e_a(t)\). 
+    Para ello, se aplica al motor una tensión constante de 3 V y, en el instante \(t = 2\) s, se introduce un escalón de 2 V de amplitud, de forma que la tensión pasa de 3 V a 5 V.</p>
 
   <figure>
-    <img src="img/modelo-motor-cc.png" alt="Esquema eléctrico y mecánico de un motor de corriente continua controlado por inducido y sus ecuaciones">
-    <figcaption>Figura 2. Modelo de un motor de corriente continua.</figcaption>
+    <img src="img/identificacion_motor.png" alt="Identificación del modelo del motor.">
   </figure>
 
-  <div class="ecuacion">
-  \begin{align}
-    e_a(t) &= R_a\, i_a(t) + L_a \frac{d i_a(t)}{dt} + e_m(t) \\
-    J_m\, \ddot{\theta}(t) &= T(t) - b_m\, \dot{\theta}(t) \\
-    e_m(t) &= k_m\, \dot{\theta}(t) \\
-    T(t) &= k_t\, i_a(t)
-  \end{align}
-  </div>
 
-  <p>donde \(e_a\) es la tensión aplicada al inducido, \(i_a\) la corriente de inducido, \(R_a\) y \(L_a\) la
-  resistencia y la inductancia del inducido, \(e_m\) la fuerza contraelectromotriz, \(T\) el par motor,
-  \(J_m\) la inercia del rotor, \(b_m\) el coeficiente de rozamiento viscoso, \(k_m\) la constante de fuerza
-  contraelectromotriz, \(k_t\) la constante de par y \(\theta\) la posición angular del eje, siendo
-  \(\omega_m = \dot{\theta}\) su velocidad de giro.</p>
-
-  <p>Aplicando la transformada de Laplace a las ecuaciones anteriores, y despreciando el valor de la
-  inductancia bajo la suposición de que \(R_a \gg L_a\), la velocidad de salida del motor se obtiene a partir de
-  la tensión de entrada al circuito de armadura mediante una función de transferencia de primer orden:</p>
+  <p>A partir de la gráfica obtenida, se identifica el modelo del motor en velocidad en torno al punto de operación como una función de transferencia de primer orden:</p>
 
   <div class="ecuacion">
   \begin{equation}
-    G_{\omega,e_a}(s) = \frac{\Omega(s)}{E_a(s)} = \frac{K_m}{T_m\, s + 1}
+    G(s) = \frac{\Delta\Omega(s)}{\Delta E_a(s)} = \frac{K}{\tau\, s + 1}
     \label{eq:Gw}
   \end{equation}
   </div>
 
-  <p>donde</p>
+  <p>Los incrementos de velocidad y de tensión se definen respecto al punto de operación como:</p>
 
   <div class="ecuacion">
   \begin{align}
-    K_m &= \frac{k_t}{R_a b_m + k_t k_m} && \text{(ganancia del motor)} \\
-    T_m &= \frac{R_a J_m}{R_a b_m + k_t k_m} && \text{(constante de tiempo del motor)}
+    \Delta\omega(t) &= \omega(t) - \omega(0) \\
+    \Delta e_a(t) &= e_a(t) - e_a(0)
   \end{align}
   </div>
 
-  <p>Este modelo es lineal, mientras que el motor real presenta una zona muerta en torno a 0&nbsp;V, debida
-  principalmente al rozamiento estático, y una zona de saturación para tensiones elevadas. Por ello, el modelo
-  se identifica en torno a un punto de operación situado en la zona lineal de funcionamiento del motor.</p>
-</section>
+  <p>siendo \(\omega(0)\) y \(e_a(0)\) la velocidad de giro y la tensión en el punto de operación,
+  \(K\) es la ganancia estática y \(\tau\) es la constante de tiempo del sistema.
+  Estos valores se obtienen como:</p>
 
-<section class="bloque" id="identificacion">
-  <h2><span class="num">2</span>Identificación del modelo en velocidad: método de la tangente</h2>
-
-  <p>Para identificar los parámetros \(K_m\) y \(T_m\) se realiza un ensayo en torno a un punto de operación de
-  la zona lineal. El motor se alimenta con una tensión constante de 3&nbsp;V durante 2&nbsp;s, de forma que
-  alcance una velocidad estacionaria, y a continuación se aplica un escalón de amplitud 2&nbsp;V. Puesto que el
-  ensayo no parte del reposo, el modelo identificado relaciona variables incrementales en torno al punto de
-  operación:</p>
+  <div class="ecuacion">
+  \begin{align}
+    K &= \frac{\Delta\omega(t)}{\Delta e_a(t)} = 1.3\\
+    \tau &= t_{63,2\%} - t_0 = 0.145
+  \end{align}
+  </div>
+ 
+  <p>Sustituyendo los valores obtenidos, la función de transferencia del motor en torno al punto de operación es:</p>
 
   <div class="ecuacion">
   \begin{equation}
-    G_m(s) = \frac{\Delta\Omega(s)}{\Delta E_a(s)} = \frac{K_m}{T_m\, s + 1},
-    \qquad
-    \begin{aligned}
-      \Delta\omega(t) &= \omega(t) - \omega(0) \\
-      \Delta e_a(t) &= e_a(t) - e_a(0)
-    \end{aligned}
+    G_w(s) = \frac{\Delta\Omega(s)}{\Delta E_a(s)} = \frac{1.3}{\, s + 1}
   \end{equation}
-  </div>
-
-  <p>siendo \(\omega(0)\) y \(e_a(0)\) la velocidad de giro y la tensión de entrada en el punto de operación.</p>
-
-  <h3>Método de la tangente</h3>
-
-  <p>La respuesta de un sistema de primer orden ante un escalón de amplitud \(\Delta E_a\) aplicado en el
-  instante \(t_0\) es:</p>
-
-  <div class="ecuacion">
-  \begin{equation}
-    \Delta\omega(t) = K_m\, \Delta E_a \left(1 - e^{-(t-t_0)/T_m}\right), \qquad t \ge t_0
-  \end{equation}
-  </div>
-
-  <p>El método de la tangente aprovecha dos propiedades de esta respuesta para obtener los parámetros del modelo
-  directamente sobre la gráfica experimental:</p>
-
-  <ol>
-    <li><strong>Ganancia estática.</strong> Se obtiene como el cociente entre el incremento de velocidad en
-    régimen permanente y el incremento de tensión aplicado:
-    \[ K_m = \frac{\Delta\omega_{\infty}}{\Delta E_a} = \frac{\omega_{\infty} - \omega(0)}{e_a(t_0^+) - e_a(0)} \]</li>
-    <li><strong>Constante de tiempo.</strong> La pendiente de la respuesta en el instante de aplicación del
-    escalón es
-    \[ \left.\frac{d\,\Delta\omega}{dt}\right|_{t=t_0} = \frac{K_m\,\Delta E_a}{T_m} = \frac{\Delta\omega_\infty}{T_m}, \]
-    por lo que la recta tangente a la respuesta en \(t_0\) corta a la asíntota del valor final en el instante
-    \(t_0 + T_m\). Trazando dicha tangente sobre los datos experimentales se mide directamente \(T_m\).</li>
-  </ol>
-
-  <p>Como comprobación, en el instante \(t_0 + T_m\) la respuesta debe haber alcanzado el 63,2&nbsp;% de su
-  incremento final, ya que \(1 - e^{-1} \approx 0{,}632\). Dado que los datos experimentales están afectados por
-  el ruido del tacómetro, este segundo criterio resulta útil para corregir la estimación gráfica de la pendiente.</p>
-
-  <div class="hueco" role="img" aria-label="Hueco para gráfica">
-    <strong>Hueco para gráfica de MATLAB</strong>
-    Respuesta experimental de la velocidad ante el escalón de 2&nbsp;V, con la recta tangente en \(t_0\),
-    el valor final y el punto del 63,2&nbsp;%
-  </div>
-
-  <div class="tabla-wrap">
-  <table>
-    <caption>Tabla 1: Parámetros del modelo identificado en velocidad.</caption>
-    <thead><tr><th>Parámetro</th><th>Descripción</th><th>Valor</th></tr></thead>
-    <tbody>
-      <tr><td>\(e_a(0)\)</td><td>Tensión en el punto de operación</td><td>3 V</td></tr>
-      <tr><td>\(\Delta E_a\)</td><td>Amplitud del escalón</td><td>2 V</td></tr>
-      <tr><td>\(K_m\)</td><td>Ganancia estática</td><td class="pendiente">pendiente</td></tr>
-      <tr><td>\(T_m\)</td><td>Constante de tiempo</td><td class="pendiente">pendiente</td></tr>
-    </tbody>
-  </table>
   </div>
 
   <h3>Validación del modelo</h3>
 
   <p>Para validar el modelo identificado se realiza un nuevo ensayo sobre el motor, con una consigna distinta
   de la utilizada en la identificación, y se compara la velocidad medida por el tacómetro con la respuesta
-  simulada del modelo. Para que ambas respuestas sean comparables, a la salida del modelo incremental debe
-  sumarse la velocidad en el punto de operación, \(\omega(t) = \Delta\omega(t) + \omega(0)\).</p>
+  simulada del modelo. </p>
 
   <div class="hueco" role="img" aria-label="Hueco para gráfica">
     <strong>Hueco para gráfica de MATLAB</strong>
     Ensayo de validación: velocidad medida frente a la respuesta del modelo identificado
   </div>
-</section>
 
-<section class="bloque" id="posicion">
-  <h2><span class="num">3</span>Modelo del motor en posición</h2>
+  <h3>Modelo del motor en posición</h3>
 
-  <p>La posición angular del eje es la integral de su velocidad de giro, \(\theta(t) = \int \omega_m(t)\,dt\).
-  Por tanto, la función de transferencia entre la tensión aplicada y la posición se obtiene añadiendo un
+  <p>La posición angular del eje es la integral de su velocidad de giro, por lo que la función de transferencia entre la tensión aplicada y la posición se obtiene añadiendo un
   integrador en serie con el modelo en velocidad de la ecuación \eqref{eq:Gw}:</p>
 
   <div class="ecuacion">
   \begin{equation}
-    G_p(s) = G_{\theta,e_a}(s) = \frac{\Theta(s)}{E_a(s)} = \frac{K_m}{(T_m\, s + 1)}\,\frac{1}{s}
-           = \frac{K_m}{s\,(T_m\, s + 1)}
+    G_p(s) =  \frac{K}{s\,(\tau\, s + 1)} = \frac{1.3}{s\,(0.145s + 1)}
     \label{eq:Gp}
   \end{equation}
   </div>
 
-  <p>La planta en posición presenta, por tanto, un polo en el origen y un polo real estable en
-  \(s = -1/T_m\). El polo en el origen hace que el sistema sea de tipo 1, lo que tendrá consecuencias directas
-  sobre el error en régimen permanente del sistema controlado.</p>
-
-  <div class="nota">
-    <p>La posición se mide a través de la tensión del potenciómetro, y la referencia de posición se expresa
-    igualmente como la tensión que se desea alcanzar en el potenciómetro. En consecuencia, la ganancia \(K_m\)
-    de la ecuación \eqref{eq:Gp} debe expresarse en las unidades de las señales medidas, incluyendo la
-    relación entre las constantes del tacómetro y del potenciómetro.</p>
-  </div>
-</section>
-
-<section class="bloque" id="especificaciones">
-  <h2><span class="num">4</span>Análisis de especificaciones</h2>
-
-  <p>Las especificaciones de la respuesta transitoria se definen tomando como referencia un sistema de segundo
-  orden subamortiguado en lazo cerrado:</p>
-
-  <div class="ecuacion">
-  \begin{gather}
-    G_{bc}(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2} \label{eq:Gbc} \\
-    s_{1,2} = -\zeta\omega_n \pm j\,\omega_n\sqrt{1-\zeta^2} = -\sigma \pm j\,\omega_d
-  \end{gather}
-  </div>
-
-  <h3>Sobreoscilación</h3>
-  <p>La sobreoscilación depende únicamente del factor de amortiguamiento:</p>
-  <div class="ecuacion">
-  \begin{gather}
-    M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}
-    \quad\Longrightarrow\quad
-    \zeta = \frac{-\ln M_p}{\sqrt{\pi^2 + \ln^2 M_p}} \\
-    \zeta = \frac{-\ln 0{,}2}{\sqrt{\pi^2 + \ln^2 0{,}2}} \approx 0{,}456 \notag
-  \end{gather}
-  </div>
-
-  <h3>Tiempo de establecimiento</h3>
-  <p>Con el criterio del 2&nbsp;%, el tiempo de establecimiento fija la parte real de los polos dominantes:</p>
-  <div class="ecuacion">
-  \begin{gather}
-    t_s \approx \frac{4}{\sigma} = \frac{4}{\zeta\omega_n}
-    \quad\Longrightarrow\quad
-    \sigma = \frac{4}{0{,}5} = 8\ \text{s}^{-1} \\
-    \omega_n = \frac{\sigma}{\zeta} \approx 17{,}55\ \text{rad/s} \notag
-  \end{gather}
-  </div>
-
-  <p>Los polos de lazo cerrado deseados son, por tanto:</p>
-  <div class="ecuacion">
-  \begin{equation}
-    s_{1,2} = -8 \pm j\,15{,}62
-  \end{equation}
-  </div>
-
-  <h3>Error en régimen permanente</h3>
-  <p>Para que el error ante referencias constantes (entrada escalón) sea nulo, la función de transferencia de
-  lazo abierto \(G_c(s)G_p(s)\) debe ser, al menos, de tipo 1. Como la planta ya contiene un integrador, esta
-  especificación se cumple sin necesidad de añadir acción integral en el controlador, siempre que este no
-  introduzca un cero en el origen:</p>
-  <div class="ecuacion">
-  \begin{gather}
-    e_{ss} = \lim_{s\to 0} \frac{1}{1 + G_c(s)G_p(s)} = \frac{1}{1 + K_{\text{pos}}} = 0 \\
-    K_{\text{pos}} = \lim_{s\to 0} G_c(s)G_p(s) = \infty \notag
-  \end{gather}
-  </div>
-
-  <div class="tabla-wrap">
-  <table>
-    <caption>Tabla 2: Especificaciones de diseño y parámetros del sistema de lazo cerrado deseado.</caption>
-    <thead><tr><th>Especificación</th><th>Valor</th><th>Parámetro</th><th>Valor</th></tr></thead>
-    <tbody>
-      <tr><td>\(M_p\)</td><td>20 %</td><td>\(\zeta\)</td><td>0,456</td></tr>
-      <tr><td>\(t_s\) (2 %)</td><td>0,5 s</td><td>\(\sigma\)</td><td>8 s<sup>−1</sup></td></tr>
-      <tr><td>\(e_{ss}\) (escalón)</td><td>0</td><td>\(\omega_n\)</td><td>17,55 rad/s</td></tr>
-      <tr><td></td><td></td><td>\(\omega_d\)</td><td>15,62 rad/s</td></tr>
-    </tbody>
-  </table>
-  </div>
 </section>
 
 <section class="bloque" id="diseno">
-  <h2><span class="num">5</span>Diseño del controlador por cancelación de polos</h2>
+  <h2><span class="num">2</span>Diseño del controlador</h2>
 
-  <h3>Limitación del controlador proporcional</h3>
-  <p>Con un controlador proporcional \(G_c(s) = K_p\), la ecuación característica de lazo cerrado resulta:</p>
+  <p>Se desea diseñar un controlador de posición del motor que cumpla las siguientes especificaciones:</p>
+
+  <div class="enunciado">
+    <ul>
+      <li>Sobreoscilación máxima: \(M_p = 10\,\%\)</li>
+      <li>Tiempo de establecimiento (criterio del 2&nbsp;%): \(t_s = 0{,}5\) s</li>
+      <li>Error en régimen permanente nulo ante referencias constantes: \(e_{ss} = 0\)</li>
+    </ul>
+  </div>
+
+  <h3>Análisis de especificaciones</h3>
+
+  <p>Las especificaciones de la respuesta transitoria se trasladan al plano \(s\) tomando como referencia un
+  sistema de segundo orden subamortiguado, cuyos polos de lazo cerrado son:</p>
+
   <div class="ecuacion">
   \begin{equation}
-    s^2 + \frac{1}{T_m}\,s + \frac{K_p K_m}{T_m} = 0
+    s_{1,2} = -\xi_0\omega_0 \pm j\,\omega_0\sqrt{1-\xi_0^2} = -\sigma_0 \pm j\,\omega_d
+  \end{equation}
+  </div>
+
+  <p>La sobreoscilación fija el factor de amortiguamiento, el tiempo de establecimiento (criterio del 2&nbsp;%)
+  fija la parte real de los polos y, a partir de ambos, se obtiene la frecuencia natural no amortiguada:</p>
+  <div class="ecuacion">
+  \begin{equation*}
+    \begin{aligned}
+      M_p &= e^{-\xi_0\pi/\sqrt{1-\xi_0^2}} = 0{,}1 \\
+      t_s &= \frac{4}{\sigma_0} = 0{,}5\ \text{s}
+    \end{aligned}
     \quad\Longrightarrow\quad
-    \sigma = \zeta\omega_n = \frac{1}{2T_m}
-  \end{equation}
+    \left\{
+    \begin{aligned}
+      \xi_0 &= 0{,}5912 \\
+      \sigma_0 &= 8\ \text{s}^{-1} \\
+      \omega_0 &= \frac{\sigma_0}{\xi_0} = 13{,}53\ \text{rad/s}
+    \end{aligned}
+    \right.
+  \end{equation*}
   </div>
-  <p>La ganancia permite ajustar la sobreoscilación, pero la parte real de los polos de lazo cerrado queda
-  fijada por la constante de tiempo del motor. Por tanto, solo es posible cumplir simultáneamente las
-  especificaciones de sobreoscilación y de tiempo de establecimiento si \(T_m = 1/(2\sigma) = 0{,}0625\) s,
-  lo que en general no ocurre. Es necesario un controlador que modifique la dinámica de la planta.</p>
 
-  <h3>Método de cancelación de polos</h3>
-  <p>El método de cancelación de polos consiste en situar los ceros del controlador en las mismas posiciones
-  que determinados polos estables de la planta, utilizando los grados de libertad restantes del controlador
-  para ubicar los polos de lazo cerrado en las posiciones que satisfacen las especificaciones de diseño.
-  El procedimiento se resume en los siguientes pasos:</p>
-  <ol>
-    <li>Seleccionar el tipo de controlador atendiendo a las especificaciones de diseño y al modelo de la planta.</li>
-    <li>Identificar los polos estables de la planta cuya cancelación permita simplificar la dinámica del sistema.</li>
-    <li>Situar los ceros del controlador en las posiciones de los polos seleccionados.</li>
-    <li>Determinar los restantes parámetros del controlador a partir de la función de transferencia de lazo
-    cerrado resultante y de las especificaciones de diseño.</li>
-  </ol>
-
-  <p>En la planta de la ecuación \eqref{eq:Gp}, el polo candidato a cancelar es el polo estable del motor en
-  \(s = -1/T_m\); el polo en el origen no debe cancelarse, ya que es el que garantiza el error nulo. Se propone
-  un controlador PD con filtro en la acción derivativa, cuyo cero cancela el polo del motor y cuyo polo
-  \(s = -1/T_f\) se ubica para fijar la dinámica de lazo cerrado:</p>
-
+  <p>Por tanto, los polos de lazo cerrado deseados son \(s_{1,2} = -8 \pm 10{,}92\,j\), y la ecuación
+  característica de lazo cerrado deseada es:</p>
   <div class="ecuacion">
   \begin{equation}
-    G_c(s) = K_c\, \frac{T_m\, s + 1}{T_f\, s + 1}
-    \label{eq:Gc}
+    s^2 + 2\xi_0\omega_0\, s + \omega_0^2 = s^2 + 16\,s + 183{,}14 = 0
+    \label{eq:deseada}
   \end{equation}
   </div>
 
-  <p>La función de transferencia de lazo abierto queda:</p>
+  <h3>Diseño del controlador</h3>
+  <p>Como la función de transferencia del motor en posición es de tipo 1, el error en régimen permanente ante referencias constantes es nulo, por lo que no es necesario añadir acción integral.
+  Por otro lado, el lugar de las raíces del sistema no pasa por la ubicación de los polos deseados, por lo que no es posible cumplir las especificaciones de la respuesta transitoria con un controlador proporcional.</p>
+
+  <p>Se procede, por tanto, al diseño de un controlador proporcional-derivativo (PD).
+    Para que el controlador sea implementable, se incluye un filtro derivativo. 
+    Empleando el método de cancelación de polos, se ubica el cero del controlador en \(s=-1/\tau \). 
+    Por tanto, la función de transferencia del controlador PD con filtro derivativo es:</p>
+
   <div class="ecuacion">
   \begin{equation}
-    G_c(s)\,G_p(s) = K_c\, \frac{\cancel{T_m s + 1}}{T_f s + 1}\cdot \frac{K_m}{s\,(\cancel{T_m s + 1})}
-    = \frac{K_c K_m}{s\,(T_f\, s + 1)}
+    G_c(s) = K_c\,\frac{(\tau\, s +1)}{(T_f\,s +1)} 
+    \label{eq:Gc_pd}
   \end{equation}
   </div>
 
-  <p>y la función de transferencia de lazo cerrado, con realimentación unitaria, resulta ser un sistema de
-  segundo orden puro, sin ceros, de la misma forma que el sistema de referencia de la ecuación \eqref{eq:Gbc}:</p>
-  <div class="ecuacion">
-  \begin{equation}
-    G_{bc}(s) = \frac{G_c(s)G_p(s)}{1 + G_c(s)G_p(s)}
-    = \frac{\dfrac{K_c K_m}{T_f}}{s^2 + \dfrac{1}{T_f}\, s + \dfrac{K_c K_m}{T_f}}
-  \end{equation}
-  </div>
+  <p>La función de transferencia del sistema en lazo cerrado es:</p>
+    <div class="ecuacion">
+    \begin{equation}
+      G_{bc}(s) = \frac{G_c(s)G_p(s)}{1 + G_c(s)G_p(s)}
+      = \frac{K_c\,\dfrac{(\tau\, s +1)}{(T_f\,s +1)}\dfrac{K}{s\,(\tau\, s + 1)}} {K_c\,\dfrac{(\tau\, s +1)}{(T_f\,s +1)}\dfrac{K}{s\,(\tau\, s + 1)}}
+      =\frac{K K_c/T_f} {s^2 + \dfrac{1}{T_f}\, s + \dfrac{K K_c}{T_f}}
+      \label{eq:Gbc_pd}
+    \end{equation}
+    </div>
 
-  <p>Igualando coeficientes con la ecuación característica deseada \(s^2 + 2\zeta\omega_n s + \omega_n^2 = 0\):</p>
+  <p>El sistema controlado es de orden 2, igual que la dinámica deseada, por lo que no es necesario añadir polos adicionales.
+  Igualando los coeficientes de la misma potencia de \(s\) del denominador de la ecuación \eqref{eq:Gbc_pd} y de la ecuación característica deseada \eqref{eq:deseada}:</p>
+    <div class="ecuacion">
+    \begin{align}
+      &\frac{1}{T_f} = 2\xi_0\omega_0
+        \quad\Longrightarrow\quad
+        T_f = \frac{1}{2\xi_0\omega_0} = 0{,}0625\ \text{s} \\
+      &\frac{K K_c}{T_f} = \omega_0^2
+        \quad\Longrightarrow\quad
+        K_c = \frac{T_f\,\omega_0^2}{K} = 8{,}80
+    \end{align}
+    </div>
+
+  <p>Por tanto, la función de transferencia del controlador y sus parámetros son:</p>
+
   <div class="ecuacion">
   \begin{equation}
-    \frac{1}{T_f} = 2\zeta\omega_n = 2\sigma
+    G_c(s) = 8{,}80\,\frac{0{,}145\, s + 1}{0{,}0625\, s + 1} 
     \quad\Longrightarrow\quad
-    T_f = \frac{1}{2\sigma} = 0{,}0625\ \text{s}
-  \end{equation}
-  \begin{equation}
-    \frac{K_c K_m}{T_f} = \omega_n^2
-    \quad\Longrightarrow\quad
-    K_c = \frac{\omega_n^2\, T_f}{K_m} = \frac{\omega_n^2}{2\sigma K_m} \approx \frac{19{,}24}{K_m}
+    \left\{
+    \begin{aligned}
+      K_p &= 8{,}80 \\
+      K_d &= 0{,}726 \\
+      T_f &= 0{,}0625\ \text{s}
+    \end{aligned}
+    \right.
+    \label{eq:Gc_num}
   \end{equation}
   </div>
 
-  <p>Obsérvese que el polo del controlador depende exclusivamente de las especificaciones, mientras que el
-  cero y la ganancia dependen de los parámetros identificados del motor. El controlador presenta un
-  comportamiento de adelanto de fase siempre que \(T_m > T_f\), es decir, cuando el polo cancelado es más
-  lento que el polo que se introduce. Al ser el lazo abierto de tipo 1, el error ante referencias constantes
-  es nulo.</p>
+  <h3> Verificación del cumplimiento de las especificaciones</h3>
 
-  <h3>Parámetros para el bloque PID de Simulink</h3>
-  <p>El controlador de la ecuación \eqref{eq:Gc} puede expresarse como un PD con filtro derivativo en forma
-  paralela:</p>
-  <div class="ecuacion">
-  \begin{equation}
-    G_c(s) = K_c + \frac{K_c\,(T_m - T_f)\, s}{T_f\, s + 1} = P + D\,\frac{N}{1 + N\dfrac{1}{s}}
-  \end{equation}
-  \begin{equation}
-    P = K_c, \qquad D = K_c\,(T_m - T_f), \qquad N = \frac{1}{T_f} = 16\ \text{rad/s}
-  \end{equation}
+  <p>Las siguientes figuras muestran la respuesta simulada del sistema en lazo cerrado ante un escalón unitario
+  de referencia (izquierda) y la señal de actuación aplicada al motor (derecha). 
+  En estas gráficas se compara el resultado de la simulación en el caso
+  ideal, sin limitación de la señal de control, junto con el caso real, en el
+  que se limita la tensión aplicada al motor a ±10&nbsp;V.
+Como se puede observar, pese a que el tiempo de pico y de subida aumentan en el caso real, el tiempo de establecimiento se mantiene aproximandamente igual y se reduce la sobreoscilación.</p>
+
+  <div class="figuras-pareja">
+    <figure>
+      <img src="img/simulacionControl.png" alt="Respuesta simulada del sistema controlado ante un escalón unitario, con y sin saturación de la señal de control">
+    </figure>
+    <figure>
+      <img src="img/simulacionControl_actuacion.png" alt="Señal de actuación del controlador, con y sin saturación a ±10 V">
+    </figure>
   </div>
+
+  <p>La siguiente tabla muestra los valores de las características de la respuesta simulada en ambos casos.</p>
 
   <div class="tabla-wrap">
   <table>
-    <caption>Tabla 3: Parámetros del controlador diseñado.</caption>
-    <thead><tr><th>Parámetro</th><th>Expresión</th><th>Valor</th></tr></thead>
+    <thead><tr><th>Característica</th><th>Especificación</th><th>Sin saturación</th><th>Con saturación</th></tr></thead>
     <tbody>
-      <tr><td>\(T_f\)</td><td>\(1/(2\sigma)\)</td><td>0,0625 s</td></tr>
-      <tr><td>\(K_c = P\)</td><td>\(\omega_n^2 T_f / K_m\)</td><td class="pendiente">pendiente de \(K_m\)</td></tr>
-      <tr><td>\(D\)</td><td>\(K_c (T_m - T_f)\)</td><td class="pendiente">pendiente de \(K_m, T_m\)</td></tr>
-      <tr><td>\(N\)</td><td>\(1/T_f\)</td><td>16 rad/s</td></tr>
+      <tr><td>Tiempo de establecimiento \(t_s\) (2&nbsp;%)</td><td>0,5 s</td><td>0,4383 s</td><td>0,4240 s</td></tr>
+      <tr><td>Sobreoscilación \(M_p\)</td><td>10 %</td><td>9,99 %</td><td>4,72 %</td></tr>
     </tbody>
   </table>
   </div>
-
-  <div class="nota">
-    <div class="titulo-caja">Cancelaciones inexactas</div>
-    <p> En la práctica la cancelación nunca es exacta: \(T_m\) se ha
-    obtenido experimentalmente en torno a un punto de operación, y el motor presenta zona muerta y saturación.
-    Como el polo cancelado es estable y relativamente rápido, una pequeña discrepancia da lugar a un polo de
-    lazo cerrado adicional muy próximo al cero del controlador, cuya contribución a la respuesta ante cambios
-    en la referencia es reducida. Además, el polo cancelado sigue presente en la función de transferencia
-    entre una perturbación de par y la salida. Estas diferencias deberán analizarse al comparar la respuesta
-    simulada con la del sistema real.</p>
-  </div>
-
-  <h3>Cálculo en MATLAB</h3>
-<pre><code>% Especificaciones
-Mp = 0.20;  ts = 0.5;
-zeta  = -log(Mp)/sqrt(pi^2 + log(Mp)^2);
-sigma = 4/ts;
-wn    = sigma/zeta;
-
-% Modelo identificado (método de la tangente)
-Km = ...;  Tm = ...;
-s  = tf('s');
-Gp = Km/(s*(Tm*s + 1));
-
-% Controlador por cancelación de polos
-Tf = 1/(2*sigma);
-Kc = wn^2*Tf/Km;
-Gc = Kc*(Tm*s + 1)/(Tf*s + 1);
-
-% Verificación
-Gbc = feedback(Gc*Gp, 1);
-stepinfo(Gbc, 'SettlingTimeThreshold', 0.02)
-step(Gbc), grid on</code></pre>
 </section>
 
 <section class="bloque" id="implementacion">
-  <h2><span class="num">6</span>Implementación en Simulink y validación experimental</h2>
+  <h2><span class="num">3</span>Validación experimental</h2>
 
-  <p>El controlador se implementa en Simulink según el esquema de control realimentado de la Figura 3. En el
-  sistema real, la señal de actuación proporcionada por el controlador se aplica al motor a través de una
-  salida analógica de la tarjeta de adquisición, mientras que la realimentación del lazo de control se lee de
-  una entrada analógica conectada al potenciómetro del motor. El mismo esquema se reproduce con el modelo
-  simulado de la planta, de modo que ambas respuestas pueden compararse directamente. La referencia es la
-  tensión que se desea alcanzar en el potenciómetro, y puede modificarse durante el ensayo mediante un bloque
-  <em>Manual Switch</em>. El tiempo de muestreo de los bloques <em>Analog Input</em> y <em>Analog Output</em>
-  se fija en 0,001&nbsp;s.</p>
+  <p>Las siguientes gráficas muestran los resultados obtenidos en la validación experimental del controlador en el motor real.</p>
 
-  <div class="hueco" role="img" aria-label="Hueco para figura">
-    <strong>Hueco para figura</strong>
-    Figura 3. Esquema de control en Simulink (sistema real y modelo simulado)
-  </div>
 
-  <h3>Resultados</h3>
 
-  <div class="hueco" role="img" aria-label="Hueco para gráfica">
-    <strong>Hueco para gráfica de MATLAB</strong>
-    Respuesta de la posición ante un escalón de referencia: simulación frente a sistema real
-  </div>
 
-  <div class="hueco" role="img" aria-label="Hueco para gráfica">
-    <strong>Hueco para gráfica de MATLAB</strong>
-    Señal de control aplicada al motor (comprobación de la saturación en ±10&nbsp;V)
-  </div>
+
+  
+  <p>La siguiente tabla muestra los valores de las características de la respuesta obtenida en el sistema real.</p>
 
   <div class="tabla-wrap">
   <table>
-    <caption>Tabla 4: Cumplimiento de las especificaciones de diseño.</caption>
-    <thead><tr><th>Especificación</th><th>Objetivo</th><th>Simulación</th><th>Sistema real</th></tr></thead>
+    <thead><tr><th>Característica</th><th>Especificación</th><th>Sistema real</th></tr></thead>
     <tbody>
-      <tr><td>Sobreoscilación \(M_p\)</td><td>20 %</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
-      <tr><td>Tiempo de establecimiento \(t_s\)</td><td>0,5 s</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
-      <tr><td>Error en régimen permanente</td><td>0</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
+      <tr><td>Tiempo de establecimiento \(t_s\) (2&nbsp;%)</td><td>0,5 s</td><td class="pendiente">pendiente</td></tr>
+      <tr><td>Sobreoscilación \(M_p\)</td><td>10 %</td><td class="pendiente">pendiente</td></tr>
     </tbody>
   </table>
   </div>
-
-  <div class="hueco" role="img" aria-label="Hueco para vídeo">
-    <strong>Hueco para vídeo</strong>
-    Vídeo del ensayo experimental sobre la maqueta
-  </div>
 </section>
+
   </main>
 </div>
 
 <footer class="pie">
   <div class="interior">
-    <span>Prácticas de Control · Dpto. de Ingeniería de Sistemas y Automática · Universidad de Málaga</span>
+    <span>Prácticas de Regulación Automática · Dpto. de Ingeniería de Sistemas y Automática · Universidad de Málaga</span>
     <span>Irene Rivas Blanco</span>
   </div>
 </footer>

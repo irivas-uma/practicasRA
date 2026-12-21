@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Prácticas de Control: identificación experimental, diseño analítico de controladores PID y validación en el laboratorio.">
-  <title>Prácticas de Control</title>
+  <meta name="description" content="Prácticas de Diseño de Controladores.">
+  <title>Prácticas de Diseño de Controladores</title>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body>
+<body class="pagina-inicio">
 <header class="barra">
   <div class="interior">
+    <div class="marca">
+      <a href="https://www.uma.es/escuela-de-ingenierias-industriales/"><img src="img/logo-eii.png" alt="Escuela de Ingenierías Industriales"></a>
+      <span class="sep"></span>
+      <a href="https://www.uma.es/"><img class="logo-uma" src="img/logo-uma-es.png" alt="Universidad de Málaga (uma.es)"></a>
+    </div>
     <nav>
       <a href="index.html" class="activo">Inicio</a>
       <a href="temperatura.html">Control de temperatura</a>
@@ -18,61 +23,42 @@
   </div>
 </header>
 
-<section class="heroe">
+<section class="heroe compacto inicio">
   <div class="interior">
-    <span class="antetitulo">Regulación Automática · UMA</span>
-    <h1>Prácticas de Control</h1>
-    <p>Del modelo al controlador: identificación experimental de sistemas reales, diseño analítico de
-    controladores PID y validación en el laboratorio con MATLAB y Simulink.</p>
+    <h1>Prácticas de Diseño de Controladores</h1>
+    <span class="antetitulo">Regulación Automática · GIEL</span>
   </div>
 </section>
 
 <section class="seccion">
-  <h2>Prácticas</h2>
-  <p class="intro">Cada práctica parte de una planta real del laboratorio, obtiene su modelo a partir de
-  ensayos, diseña un controlador que cumpla unas especificaciones de la respuesta temporal y compara la
-  respuesta simulada con la del sistema real.</p>
 
   <div class="tarjetas">
-    <div class="tarjeta temp">
-      <div class="portada-tarjeta"><span>01</span><span>🌡️</span></div>
+    <a class="tarjeta temp" href="temperatura.html">
+      <div class="portada-tarjeta"><span>01 TCLab</span><span>🌡️</span></div>
       <div class="cuerpo">
-        <span class="etiqueta">Práctica 1</span>
         <h3>Control de temperatura</h3>
         <p>Identificación de un modelo de primer orden del sistema térmico de la plataforma TCLab y diseño de un
-        controlador PI con error nulo en régimen permanente.</p>
-        <div class="etiquetas"><span>TCLab</span><span>Primer orden</span><span>PI</span></div>
-        <span class="estado">Próximamente</span>
+        controlador de temperatura.</p>
+        <img class="foto-tarjeta" src="img/tclab.jpg" alt="Placa Temperature Control Lab (TCLab)">
+        <span class="enlace-flecha">Ver práctica →</span>
       </div>
-    </div>
+    </a>
     <a class="tarjeta" href="motor.html">
-      <div class="portada-tarjeta"><span>02</span><span>⚙️</span></div>
+      <div class="portada-tarjeta"><span>02 Motor CC</span><span>⚙️</span></div>
       <div class="cuerpo">
-        <span class="etiqueta">Práctica 2</span>
         <h3>Control de posición de un motor</h3>
-        <p>Identificación del motor de corriente continua de la maqueta ALECOP MV-541 por el método de la tangente
-        y diseño de un controlador de posición por cancelación de polos.</p>
-        <div class="etiquetas"><span>ALECOP MV-541</span><span>Método de la tangente</span><span>Cancelación de polos</span></div>
+        <p>Identificación del motor de corriente continua de la maqueta ALECOP MV-541
+        y diseño de un controlador de posición.</p>
+        <img class="foto-tarjeta" src="img/motor.jpg" alt="Maqueta del motor de corriente continua ALECOP MV-541">
         <span class="enlace-flecha">Ver práctica →</span>
       </div>
     </a>
   </div>
 </section>
 
-<section class="seccion" style="padding-top:0">
-  <h2>Metodología</h2>
-  <p class="intro">Todas las prácticas siguen el mismo ciclo de diseño de un sistema de control.</p>
-  <div class="pasos">
-    <div class="paso"><h4>Identificación</h4><p>Ensayos sobre la planta real para obtener su función de transferencia.</p></div>
-    <div class="paso"><h4>Especificaciones</h4><p>Traducción de los requisitos temporales a polos de lazo cerrado.</p></div>
-    <div class="paso"><h4>Diseño</h4><p>Cálculo analítico de los parámetros del controlador.</p></div>
-    <div class="paso"><h4>Validación</h4><p>Simulación en MATLAB/Simulink y ensayo sobre el sistema real.</p></div>
-  </div>
-</section>
-
 <footer class="pie">
   <div class="interior">
-    <span>Prácticas de Control · Dpto. de Ingeniería de Sistemas y Automática · Universidad de Málaga</span>
+    <span>Prácticas de Regulación Automática · Dpto. de Ingeniería de Sistemas y Automática · Universidad de Málaga</span>
     <span>Irene Rivas Blanco</span>
   </div>
 </footer>

@@ -26,6 +26,17 @@ body {
   background: var(--fondo);
 }
 
+/* Tema morado (página de control de temperatura): sustituye los azules por morados */
+.tema-morado {
+  --azul: #993366;
+  --azul-oscuro: #5e1f40;
+  --azul-claro: #f7edf2;
+}
+.tema-morado .heroe {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(153, 51, 102, .45), transparent 45%),
+    linear-gradient(135deg, var(--azul-oscuro), var(--azul) 60%, #b04a80);
+}
 a { color: var(--azul); }
 a:hover { color: var(--granate); }
 img { max-width: 100%; height: auto; }
@@ -59,6 +70,8 @@ img { max-width: 100%; height: auto; }
 }
 .marca img { height: 44px; width: auto; }
 .marca .sep { width: 1px; height: 30px; background: var(--borde); }
+.marca a { display: flex; }
+.marca img.logo-uma { height: 26px; }
 .barra nav { display: flex; gap: .3rem; flex-wrap: wrap; }
 .barra nav a {
   text-decoration: none;
@@ -83,7 +96,13 @@ img { max-width: 100%; height: auto; }
   margin: 0 auto;
   padding: 4.5rem 1.5rem 4rem;
 }
-.heroe.compacto .interior { padding: 3rem 1.5rem 2.8rem; }
+.heroe.compacto .interior { padding: 1.8rem 1.5rem 1.6rem; }
+.heroe.compacto h1:last-child { margin-bottom: 0; }
+.heroe.compacto h1 { margin-bottom: .6rem; }
+.heroe.compacto .antetitulo { margin-bottom: 0; }
+/* Portada: cabecera y botón activo del menú con el azul de la cabecera de www.uma.es */
+.pagina-inicio .heroe { background: #0099cc; }
+.pagina-inicio .barra nav a.activo { background: #0099cc; }
 .heroe .antetitulo {
   display: inline-block;
   font-size: .8rem;
@@ -96,7 +115,7 @@ img { max-width: 100%; height: auto; }
   margin-bottom: 1rem;
 }
 .heroe h1 {
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
   line-height: 1.15;
   margin: 0 0 1rem;
   font-weight: 800;
@@ -156,6 +175,9 @@ a.tarjeta:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 3
   background: linear-gradient(135deg, var(--azul), #0b4a80);
 }
 .tarjeta.temp .portada-tarjeta { background: linear-gradient(135deg, var(--granate), #c0497f); }
+.tarjeta.temp h3, .tarjeta.temp .enlace-flecha { color: var(--granate); }
+/* Foto del sistema real bajo la descripción de la tarjeta */
+.tarjeta .foto-tarjeta { width: 100%; height: 230px; object-fit: contain; margin: 0 0 1.2rem; }
 .tarjeta .cuerpo { padding: 1.3rem 1.4rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
 .tarjeta .etiqueta {
   font-size: .78rem;
@@ -316,8 +338,19 @@ tbody tr:nth-child(even) td { background: #fafbfd; }
 
 /* ---------- Figuras y huecos ---------- */
 figure { margin: 1.6rem 0; text-align: center; }
-figure img { border-radius: 8px; }
+/* Ancho opcional de cada imagen: style="--ancho-img: 60%" (o en px) en el <img>; por defecto, su tamaño natural */
+figure img { border-radius: 8px; width: var(--ancho-img, auto); max-width: 100%; }
 figcaption { font-size: .9rem; color: var(--texto-suave); margin-top: .5rem; }
+/* Dos figuras una al lado de la otra (se apilan en pantallas estrechas) */
+.figuras-pareja {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  max-width: var(--ancho-img, none);  /* ancho total opcional de la pareja: style="--ancho-img: ..." en el div */
+  margin: 1.6rem auto;
+}
+.figuras-pareja figure { margin: 0; }
+.figuras-pareja img { width: 100%; height: auto; }
 
 .hueco {
   margin: 1.6rem 0;
@@ -384,4 +417,4 @@ code { font-family: "JetBrains Mono", "Consolas", "DejaVu Sans Mono", Menlo, mon
 .indice li.sin-num { counter-increment: none; }
 .indice li.sin-num a::before { content: none; }
 .disposicion.sin-indice { grid-template-columns: minmax(0, 1fr); }
-.barra .interior { justify-content: flex-end; min-height: 60px; }
+.barra .interior { min-height: 60px; }

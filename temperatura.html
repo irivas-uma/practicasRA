@@ -6,10 +6,19 @@
   <meta name="description" content="Prácticas de Control: identificación experimental, diseño analítico de controladores PID y validación en el laboratorio.">
   <title>Control de temperatura · Prácticas de Control</title>
   <link rel="stylesheet" href="css/estilo.css">
+  <script>
+    window.MathJax = { tex: { tags: 'ams', inlineMath: [['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
-<body>
+<body class="tema-morado">
 <header class="barra">
   <div class="interior">
+    <div class="marca">
+      <a href="https://www.uma.es/escuela-de-ingenierias-industriales/"><img src="img/logo-eii.png" alt="Escuela de Ingenierías Industriales"></a>
+      <span class="sep"></span>
+      <a href="https://www.uma.es/"><img class="logo-uma" src="img/logo-uma-es.png" alt="Universidad de Málaga (uma.es)"></a>
+    </div>
     <nav>
       <a href="index.html">Inicio</a>
       <a href="temperatura.html" class="activo">Control de temperatura</a>
@@ -20,33 +29,260 @@
 
 <section class="heroe compacto">
   <div class="interior">
-    <h1>Control de temperatura</h1>
+    <h1>Control de Temperatura con la Plataforma TCLab</h1>
   </div>
 </section>
 
-<main class="seccion">
-  <div class="bloque">
-    <div class="enunciado">
-      <div class="titulo-caja">Enunciado</div>
-      <p>El objetivo de esta práctica es diseñar e implementar un controlador para el sistema térmico de la
-      plataforma TCLab. Se pide:</p>
-      <ol>
-        <li>Identificar experimentalmente una función de transferencia de primer orden del sistema térmico en
-        torno a un punto de operación de 40&nbsp;ºC y validar el modelo mediante un nuevo ensayo.</li>
-        <li>Diseñar un controlador PI que proporcione un comportamiento de primer orden en lazo cerrado con una
-        constante de tiempo igual al 60&nbsp;% de la de lazo abierto y error nulo en régimen permanente ante
-        referencias constantes.</li>
-        <li>Implementar el controlador en MATLAB y validar experimentalmente el cumplimiento de las
-        especificaciones de diseño.</li>
-      </ol>
-    </div>
-    <div class="hueco"><strong>En preparación</strong>El desarrollo de esta práctica se añadirá próximamente.</div>
+<div class="disposicion sin-indice">
+
+  <main class="contenido">
+<section class="bloque" id="enunciado">
+
+  <h3 style="margin-top:0">La plataforma TCLab</h3>
+  <p>El TCLab (<em>Temperature Control Lab</em>) es una placa que se conecta sobre un Arduino y se comunica con
+  el ordenador a través de USB, de modo que puede controlarse directamente desde MATLAB.</p>
+
+  <p>La placa incluye, entre otros, los siguientes elementos:</p>
+  <ul>
+    <li>Dos calentadores (transistores de potencia), cuya potencia se ajusta entre el 0 y el 100&nbsp;%.</li>
+    <li>Dos sensores de temperatura, cada uno de ellos montado sobre uno de los calentadores.</li>
+    <li>Un LED que se enciende cuando la temperatura de alguno de los calentadores es elevada.</li>
+  </ul>
+
+  <div class="hueco" role="img" aria-label="Hueco para foto">
+    <strong>Hueco para foto</strong>
+    Plataforma TCLab con sus elementos numerados
   </div>
-</main>
+
+  <p>El objetivo de esta práctica es diseñar e implementar un controlador de temperatura para el sistema
+  térmico de la plataforma TCLab.</p>
+
+  <h3>Enunciado</h3>
+
+  <div class="enunciado">
+    <ol>
+      <li><strong>Identificación del sistema.</strong> Identificar de forma experimental la función de
+      transferencia de primer orden que relaciona la temperatura con la potencia del calentador en torno a un
+      punto de operación de 40&nbsp;ºC, y validar el modelo mediante un nuevo ensayo.</li>
+      <li><strong>Diseño del controlador.</strong> Diseñar un controlador PI que proporcione un comportamiento de
+      primer orden en lazo cerrado con una constante de tiempo igual al 60&nbsp;% de la de lazo abierto y error
+      nulo en régimen permanente ante referencias constantes.</li>
+      <li><strong>Implementación y validación.</strong> Implementar el controlador en MATLAB y validar
+      experimentalmente el cumplimiento de las especificaciones de diseño.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="bloque" id="identificacion">
+  <h2><span class="num">1</span>Identificación del sistema</h2>
+
+  <p>En primer lugar, se realiza un ensayo con la plataforma para obtener la temperatura del calentador
+  \(T(t)\) en función de su potencia \(Q(t)\). Para ello, se aplica una potencia constante de \(\ldots\)&nbsp;%
+  hasta que la temperatura se estabiliza en torno al punto de operación y, en el instante \(t = \ldots\) s, se
+  introduce un escalón de \(\ldots\)&nbsp;% de amplitud.</p>
+
+  <div class="hueco" role="img" aria-label="Hueco para gráfica">
+    <strong>Hueco para gráfica de MATLAB</strong>
+    Ensayo de identificación: potencia aplicada y temperatura medida
+  </div>
+
+  <p>A partir de la gráfica obtenida, se identifica el modelo del sistema térmico en torno al punto de
+  operación como una función de transferencia de primer orden:</p>
+
+  <div class="ecuacion">
+  \begin{equation}
+    G(s) = \frac{\Delta T(s)}{\Delta Q(s)} = \frac{K}{\tau\, s + 1}
+    \label{eq:G}
+  \end{equation}
+  </div>
+
+  <p>Los incrementos de temperatura y de potencia se definen respecto al punto de operación como:</p>
+
+  <div class="ecuacion">
+  \begin{align}
+    \Delta T(t) &= T(t) - T(0) \\
+    \Delta Q(t) &= Q(t) - Q(0)
+  \end{align}
+  </div>
+
+  <p>siendo \(T(0)\) y \(Q(0)\) la temperatura y la potencia en el punto de operación,
+  \(K\) es la ganancia estática y \(\tau\) es la constante de tiempo del sistema.
+  Estos valores se obtienen como:</p>
+
+  <div class="ecuacion">
+  \begin{align}
+    K &= \frac{\Delta T_\infty}{\Delta Q} = \ldots\ {}^\circ\text{C}/\% \\
+    \tau &= t_{63,2\%} - t_0 = \ldots\ \text{s}
+  \end{align}
+  </div>
+
+  <p>Sustituyendo los valores obtenidos, la función de transferencia del sistema térmico en torno al punto de
+  operación es:</p>
+
+  <div class="ecuacion">
+  \begin{equation}
+    G(s) = \frac{\Delta T(s)}{\Delta Q(s)} = \frac{\ldots}{\ldots\, s + 1}
+  \end{equation}
+  </div>
+
+  <h3>Validación del modelo</h3>
+
+  <p>Para validar el modelo identificado se realiza un nuevo ensayo sobre la plataforma, con una entrada
+  distinta de la utilizada en la identificación, y se compara la temperatura medida con la respuesta simulada
+  del modelo.</p>
+
+  <div class="hueco" role="img" aria-label="Hueco para gráfica">
+    <strong>Hueco para gráfica de MATLAB</strong>
+    Ensayo de validación: temperatura medida frente a la respuesta del modelo identificado
+  </div>
+</section>
+
+<section class="bloque" id="diseno">
+  <h2><span class="num">2</span>Diseño del controlador</h2>
+
+  <p>Se desea diseñar un controlador de temperatura que cumpla las siguientes especificaciones:</p>
+
+  <div class="enunciado">
+    <ul>
+      <li>Comportamiento de primer orden en lazo cerrado con constante de tiempo \(\tau_{bc} = 0{,}6\,\tau\)</li>
+      <li>Error en régimen permanente nulo ante referencias constantes: \(e_{ss} = 0\)</li>
+    </ul>
+  </div>
+
+  <h3>Análisis de especificaciones</h3>
+
+  <p>La función de transferencia en lazo cerrado deseada es, por tanto, la de un sistema de primer orden con
+  ganancia unitaria, de modo que el error en régimen permanente sea nulo:</p>
+
+  <div class="ecuacion">
+  \begin{equation}
+    G_{bc}^{d}(s) = \frac{1}{\tau_{bc}\, s + 1}, \qquad \tau_{bc} = 0{,}6\,\tau = \ldots\ \text{s}
+    \label{eq:deseada}
+  \end{equation}
+  </div>
+
+  <p>Con el criterio del 2&nbsp;%, el tiempo de establecimiento de lazo cerrado será
+  \(t_s = 4\,\tau_{bc} = \ldots\) s.</p>
+
+  <h3>Diseño del controlador</h3>
+
+  <p>Como la función de transferencia del sistema térmico es de tipo 0, es necesario añadir acción integral
+  para que el error en régimen permanente ante referencias constantes sea nulo. Se diseña, por tanto, un
+  controlador proporcional-integral (PI). Empleando el método de cancelación de polos, se ubica el cero del
+  controlador en \(s = -1/\tau\), es decir, \(T_i = \tau\). La función de transferencia del controlador PI
+  es:</p>
+
+  <div class="ecuacion">
+  \begin{equation}
+    G_c(s) = K_p\left(1 + \frac{1}{T_i\, s}\right) = K_p\,\frac{T_i\, s + 1}{T_i\, s}
+    \label{eq:Gc_pi}
+  \end{equation}
+  </div>
+
+  <p>La función de transferencia del sistema en lazo cerrado es:</p>
+  <div class="ecuacion">
+  \begin{equation}
+    G_{bc}(s) = \frac{G_c(s)G(s)}{1 + G_c(s)G(s)}
+    = \frac{\dfrac{K K_p}{\tau\, s}}{1 + \dfrac{K K_p}{\tau\, s}}
+    = \frac{1}{\dfrac{\tau}{K K_p}\, s + 1}
+    \label{eq:Gbc_pi}
+  \end{equation}
+  </div>
+
+  <p>El sistema controlado es de primer orden y de ganancia unitaria, igual que la dinámica deseada.
+  Igualando la constante de tiempo de la ecuación \eqref{eq:Gbc_pi} con la de la ecuación \eqref{eq:deseada}:</p>
+  <div class="ecuacion">
+  \begin{align}
+    &T_i = \tau = \ldots\ \text{s} \\
+    &\frac{\tau}{K K_p} = 0{,}6\,\tau
+      \quad\Longrightarrow\quad
+      K_p = \frac{1}{0{,}6\,K} = \ldots
+  \end{align}
+  </div>
+
+  <p>Por tanto, la función de transferencia del controlador y sus parámetros son:</p>
+
+  <div class="ecuacion">
+  \begin{equation}
+    G_c(s) = \ldots\,\frac{\ldots\, s + 1}{\ldots\, s}
+    \quad\Longrightarrow\quad
+    \left\{
+    \begin{aligned}
+      K_p &= \ldots \\
+      T_i &= \ldots\ \text{s}
+    \end{aligned}
+    \right.
+    \label{eq:Gc_num}
+  \end{equation}
+  </div>
+
+  <h3>Verificación del cumplimiento de las especificaciones</h3>
+
+  <p>Las siguientes figuras muestran la respuesta simulada del sistema en lazo cerrado ante un escalón de
+  referencia (izquierda) y la señal de actuación aplicada al calentador (derecha). En estas gráficas se compara
+  el resultado de la simulación en el caso ideal, sin limitación de la señal de control, junto con el caso
+  real, en el que se limita la potencia del calentador entre el 0 y el 100&nbsp;%.</p>
+
+  <div class="figuras-pareja">
+    <div class="hueco" role="img" aria-label="Hueco para gráfica">
+      <strong>Hueco para gráfica de MATLAB</strong>
+      Respuesta simulada del sistema controlado, con y sin saturación
+    </div>
+    <div class="hueco" role="img" aria-label="Hueco para gráfica">
+      <strong>Hueco para gráfica de MATLAB</strong>
+      Señal de actuación, con y sin saturación (0–100&nbsp;%)
+    </div>
+  </div>
+
+  <p>La siguiente tabla muestra los valores de las características de la respuesta simulada en ambos casos.</p>
+
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Característica</th><th>Especificación</th><th>Sin saturación</th><th>Con saturación</th></tr></thead>
+    <tbody>
+      <tr><td>Constante de tiempo \(\tau_{bc}\)</td><td>\(0{,}6\,\tau\)</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
+      <tr><td>Error en régimen permanente \(e_{ss}\)</td><td>0</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="bloque" id="implementacion">
+  <h2><span class="num">3</span>Validación experimental</h2>
+
+  <p>Las siguientes gráficas muestran los resultados obtenidos en la validación experimental del controlador en
+  la plataforma TCLab.</p>
+
+  <div class="figuras-pareja">
+    <div class="hueco" role="img" aria-label="Hueco para gráfica">
+      <strong>Hueco para gráfica de MATLAB</strong>
+      Temperatura medida frente a la referencia
+    </div>
+    <div class="hueco" role="img" aria-label="Hueco para gráfica">
+      <strong>Hueco para gráfica de MATLAB</strong>
+      Potencia aplicada al calentador
+    </div>
+  </div>
+
+  <p>La siguiente tabla muestra los valores de las características de la respuesta obtenida en el sistema real.</p>
+
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Característica</th><th>Especificación</th><th>Sistema real</th></tr></thead>
+    <tbody>
+      <tr><td>Constante de tiempo \(\tau_{bc}\)</td><td>\(0{,}6\,\tau\)</td><td class="pendiente">pendiente</td></tr>
+      <tr><td>Error en régimen permanente \(e_{ss}\)</td><td>0</td><td class="pendiente">pendiente</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+  </main>
+</div>
 
 <footer class="pie">
   <div class="interior">
-    <span>Prácticas de Control · Dpto. de Ingeniería de Sistemas y Automática · Universidad de Málaga</span>
+    <span>Prácticas de Regulación Automática · Dpto. de Ingeniería de Sistemas y Automática · Universidad de Málaga</span>
     <span>Irene Rivas Blanco</span>
   </div>
 </footer>

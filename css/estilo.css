@@ -340,17 +340,21 @@ tbody tr:nth-child(even) td { background: #fafbfd; }
 figure { margin: 1.6rem 0; text-align: center; }
 /* Ancho opcional de cada imagen: style="--ancho-img: 60%" (o en px) en el <img>; por defecto, su tamaño natural */
 figure img { border-radius: 8px; width: var(--ancho-img, auto); max-width: 100%; }
+figure video.video-practica { display: block; width: var(--ancho-img, 100%); max-width: 100%; margin: 0 auto; border-radius: 8px; background: #000; }
 figcaption { font-size: .9rem; color: var(--texto-suave); margin-top: .5rem; }
-/* Dos figuras una al lado de la otra (se apilan en pantallas estrechas) */
+/* Dos figuras una al lado de la otra (solo se apilan en móviles) */
 .figuras-pareja {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 1.2rem;
   max-width: var(--ancho-img, none);  /* ancho total opcional de la pareja: style="--ancho-img: ..." en el div */
   margin: 1.6rem auto;
 }
 .figuras-pareja figure { margin: 0; }
 .figuras-pareja img { width: 100%; height: auto; }
+@media (max-width: 480px) {
+  .figuras-pareja { grid-template-columns: 1fr; }
+}
 
 .hueco {
   margin: 1.6rem 0;
@@ -418,3 +422,24 @@ code { font-family: "JetBrains Mono", "Consolas", "DejaVu Sans Mono", Menlo, mon
 .indice li.sin-num a::before { content: none; }
 .disposicion.sin-indice { grid-template-columns: minmax(0, 1fr); }
 .barra .interior { min-height: 60px; }
+
+/* Anclas del índice: que la cabecera fija no tape el inicio de cada sección */
+html { scroll-behavior: smooth; }
+.bloque[id] { scroll-margin-top: 90px; }
+@media (max-width: 600px) { .bloque[id] { scroll-margin-top: 170px; } }
+
+/* Fila de marcadores bajo el título de cada práctica */
+.marcadores { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.marcadores a {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .35rem .85rem; border-radius: 999px;
+  background: rgba(255, 255, 255, .14); color: #fff;
+  font-size: .9rem; font-weight: 600; text-decoration: none;
+  transition: background .15s;
+}
+.marcadores a:hover { background: rgba(255, 255, 255, .28); color: #fff; }
+.marcadores a span {
+  display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem;
+  border-radius: 50%; background: var(--granate); font-size: .75rem;
+}
+@media print { .marcadores { display: none; } }

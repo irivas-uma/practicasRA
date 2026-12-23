@@ -32,9 +32,9 @@
     <h1>Control de Temperatura con la Plataforma TCLab</h1>
     <nav class="marcadores" aria-label="Apartados de la práctica">
       <a href="#enunciado">Enunciado</a>
-      <a href="#identificacion"><span>1</span>Identificación del sistema</a>
-      <a href="#diseno"><span>2</span>Diseño del controlador</a>
-      <a href="#implementacion"><span>3</span>Validación experimental</a>
+      <a href="#identificacion">Identificación del sistema</a>
+      <a href="#diseno">Diseño del controlador</a>
+      <a href="#implementacion">Validación experimental</a>
     </nav>
   </div>
 </section>
@@ -45,23 +45,19 @@
 <section class="bloque" id="enunciado">
 
   <h3 style="margin-top:0">La plataforma TCLab</h3>
-  <p>El TCLab (<em>Temperature Control Lab</em>) es una placa que se conecta sobre un Arduino y se comunica con
-  el ordenador a través de USB, de modo que puede controlarse directamente desde MATLAB.</p>
-
-  <p>La placa incluye, entre otros, los siguientes elementos:</p>
+  <p>La TCLab (<em>Temperature Control Lab</em>) es una plataforma de laboratorio para la experimentación y el control de sistemas térmicos.
+  La placa incluye, entre otros, los siguientes elementos:</p>
   <ul>
     <li>Dos calentadores (transistores de potencia), cuya potencia se ajusta entre el 0 y el 100&nbsp;%.</li>
     <li>Dos sensores de temperatura, cada uno de ellos montado sobre uno de los calentadores.</li>
     <li>Un LED que se enciende cuando la temperatura de alguno de los calentadores es elevada.</li>
   </ul>
 
-  <div class="hueco" role="img" aria-label="Hueco para foto">
-    <strong>Hueco para foto</strong>
-    Plataforma TCLab con sus elementos numerados
-  </div>
+  <figure>
+    <img src="img/tclab.jpg" style="--ancho-img: 810px" alt="Plataforma TCLab: placa con los dos calentadores, sus sensores de temperatura y el LED, montada sobre un Arduino">
+  </figure>
 
-  <p>El objetivo de esta práctica es diseñar e implementar un controlador de temperatura para el sistema
-  térmico de la plataforma TCLab.</p>
+  <p>El objetivo de esta práctica es diseñar e implementar un controlador de temperatura para esta plataforma.</p>
 
   <h3>Enunciado</h3>
 
@@ -82,10 +78,10 @@
 <section class="bloque" id="identificacion">
   <h2><span class="num">1</span>Identificación del sistema</h2>
 
-  <p>En primer lugar, se realiza un ensayo con la plataforma para obtener la temperatura del calentador
-  \(T(t)\) en función de su potencia \(Q(t)\). Para ello, se aplica una potencia constante de \(\ldots\)&nbsp;%
-  hasta que la temperatura se estabiliza en torno al punto de operación y, en el instante \(t = \ldots\) s, se
-  introduce un escalón de \(\ldots\)&nbsp;% de amplitud.</p>
+  <p>En primer lugar, se realiza un ensayo con la TCLab para obtener la temperatura del primer calentador,
+  \(T_1(t)\), en función de su potencia de entrada, \(q_1(t)\). Para ello, se aplica una potencia constante del \(30\)&nbsp;%
+  hasta que la temperatura se estabiliza en torno al punto de operación y, en el instante \(t = 1000\) s, se
+  introduce un escalón del 10&nbsp;% de amplitud.</p>
 
   <div class="hueco" role="img" aria-label="Hueco para gráfica">
     <strong>Hueco para gráfica de MATLAB</strong>
@@ -106,19 +102,19 @@
 
   <div class="ecuacion">
   \begin{align}
-    \Delta T(t) &= T(t) - T(0) \\
-    \Delta Q(t) &= Q(t) - Q(0)
+    \Delta T_1(t) &= T_1(t) - T_1(0) \\
+    \Delta q_1(t) &= q_1(t) - q_1(0)
   \end{align}
   </div>
 
-  <p>siendo \(T(0)\) y \(Q(0)\) la temperatura y la potencia en el punto de operación,
+  <p>siendo \(T_1(0)\) y \(q_1(0)\) la temperatura y la potencia en el punto de operación,
   \(K\) es la ganancia estática y \(\tau\) es la constante de tiempo del sistema.
   Estos valores se obtienen como:</p>
 
   <div class="ecuacion">
   \begin{align}
-    K &= \frac{\Delta T_\infty}{\Delta Q} = \ldots\ {}^\circ\text{C}/\% \\
-    \tau &= t_{63,2\%} - t_0 = \ldots\ \text{s}
+    K &= \frac{\Delta T_1}{\Delta q_1} = 0.863 \\
+    \tau &= t_{63.2\%} - t_0 = 225\ \text{s}
   \end{align}
   </div>
 
@@ -127,15 +123,14 @@
 
   <div class="ecuacion">
   \begin{equation}
-    G(s) = \frac{\Delta T(s)}{\Delta Q(s)} = \frac{\ldots}{\ldots\, s + 1}
+    G(s) = \frac{\Delta T_1(s)}{\Delta Q_1(s)} = \frac{0.863}{225\, s + 1}
   \end{equation}
   </div>
 
   <h3>Validación del modelo</h3>
 
-  <p>Para validar el modelo identificado se realiza un nuevo ensayo sobre la plataforma, con una entrada
-  distinta de la utilizada en la identificación, y se compara la temperatura medida con la respuesta simulada
-  del modelo.</p>
+  <p>Para validar el modelo identificado se realiza un nuevo ensayo sobre la plataforma. 
+    La siguiente gráfica muestra la temperatura medida de ambos ensayos (el de identificación y el de validación) frente a la respuesta del modelo identificado.</p>
 
   <div class="hueco" role="img" aria-label="Hueco para gráfica">
     <strong>Hueco para gráfica de MATLAB</strong>
@@ -150,25 +145,21 @@
 
   <div class="enunciado">
     <ul>
-      <li>Comportamiento de primer orden en lazo cerrado con constante de tiempo \(\tau_{bc} = 0{,}6\,\tau\)</li>
+      <li>Comportamiento de primer orden en lazo cerrado con constante de tiempo \(\tau_{bc} = 0.6\,\tau\)</li>
       <li>Error en régimen permanente nulo ante referencias constantes: \(e_{ss} = 0\)</li>
     </ul>
   </div>
 
   <h3>Análisis de especificaciones</h3>
 
-  <p>La función de transferencia en lazo cerrado deseada es, por tanto, la de un sistema de primer orden con
-  ganancia unitaria, de modo que el error en régimen permanente sea nulo:</p>
+  <p>La función de transferencia en lazo cerrado deseada es una función de transferencia de primer orden con ganancia unitaria y constante de tiempo \(\tau_{bc}\):</p>
 
   <div class="ecuacion">
   \begin{equation}
-    G_{bc}^{d}(s) = \frac{1}{\tau_{bc}\, s + 1}, \qquad \tau_{bc} = 0{,}6\,\tau = \ldots\ \text{s}
+    G_{bc}(s) = \frac{1}{\tau_{bc}\, s + 1}, \qquad \text{con}\ \ \tau_{bc} = 0.6\,\tau = 135\ \text{s}
     \label{eq:deseada}
   \end{equation}
   </div>
-
-  <p>Con el criterio del 2&nbsp;%, el tiempo de establecimiento de lazo cerrado será
-  \(t_s = 4\,\tau_{bc} = \ldots\) s.</p>
 
   <h3>Diseño del controlador</h3>
 
@@ -180,7 +171,7 @@
 
   <div class="ecuacion">
   \begin{equation}
-    G_c(s) = K_p\left(1 + \frac{1}{T_i\, s}\right) = K_p\,\frac{T_i\, s + 1}{T_i\, s}
+    G_c(s) = \frac{K_p}{T_i}\,\frac{(T_i\, s + 1)}{s} = \frac{K_p}{\tau}\,\frac{(\tau\, s + 1)}{s} 
     \label{eq:Gc_pi}
   \end{equation}
   </div>
@@ -189,33 +180,31 @@
   <div class="ecuacion">
   \begin{equation}
     G_{bc}(s) = \frac{G_c(s)G(s)}{1 + G_c(s)G(s)}
-    = \frac{\dfrac{K K_p}{\tau\, s}}{1 + \dfrac{K K_p}{\tau\, s}}
+    = \frac{\dfrac{K_p}{\tau}\,\dfrac{(\tau\, s + 1)}{s}\,\dfrac{K}{(\tau\, s + 1)}}
+           {1 + \dfrac{K_p}{\tau}\,\dfrac{(\tau\, s + 1)}{s}\,\dfrac{K}{(\tau\, s + 1)}}
     = \frac{1}{\dfrac{\tau}{K K_p}\, s + 1}
     \label{eq:Gbc_pi}
   \end{equation}
   </div>
 
-  <p>El sistema controlado es de primer orden y de ganancia unitaria, igual que la dinámica deseada.
-  Igualando la constante de tiempo de la ecuación \eqref{eq:Gbc_pi} con la de la ecuación \eqref{eq:deseada}:</p>
+  <p>Igualando la constante de tiempo de la ecuación \eqref{eq:Gbc_pi} con la de la ecuación \eqref{eq:deseada}:</p>
   <div class="ecuacion">
   \begin{align}
-    &T_i = \tau = \ldots\ \text{s} \\
-    &\frac{\tau}{K K_p} = 0{,}6\,\tau
-      \quad\Longrightarrow\quad
-      K_p = \frac{1}{0{,}6\,K} = \ldots
+    &\frac{\tau}{K K_p} =\tau_{bc} \quad\Longrightarrow\quad
+      K_p = \frac{\tau}{K \, \tau_{bc}} = 1.93
   \end{align}
   </div>
 
-  <p>Por tanto, la función de transferencia del controlador y sus parámetros son:</p>
+  <p>Así, la función de transferencia del controlador y sus parámetros son:</p>
 
   <div class="ecuacion">
   \begin{equation}
-    G_c(s) = \ldots\,\frac{\ldots\, s + 1}{\ldots\, s}
+    G_c(s) = 0.0086\,\frac{225\, s + 1}{ s}
     \quad\Longrightarrow\quad
     \left\{
     \begin{aligned}
-      K_p &= \ldots \\
-      T_i &= \ldots\ \text{s}
+      K_p &= 1.93 \\
+      K_i &= 0.0086
     \end{aligned}
     \right.
     \label{eq:Gc_num}
@@ -246,7 +235,7 @@
   <table>
     <thead><tr><th>Característica</th><th>Especificación</th><th>Sin saturación</th><th>Con saturación</th></tr></thead>
     <tbody>
-      <tr><td>Constante de tiempo \(\tau_{bc}\)</td><td>\(0{,}6\,\tau\)</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
+      <tr><td>Constante de tiempo \(\tau_{bc}\)</td><td>\(0.6\,\tau\)</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
       <tr><td>Error en régimen permanente \(e_{ss}\)</td><td>0</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
     </tbody>
   </table>
@@ -276,7 +265,7 @@
   <table>
     <thead><tr><th>Característica</th><th>Especificación</th><th>Sistema real</th></tr></thead>
     <tbody>
-      <tr><td>Constante de tiempo \(\tau_{bc}\)</td><td>\(0{,}6\,\tau\)</td><td class="pendiente">pendiente</td></tr>
+      <tr><td>Constante de tiempo \(\tau_{bc}\)</td><td>\(0.6\,\tau\)</td><td class="pendiente">pendiente</td></tr>
       <tr><td>Error en régimen permanente \(e_{ss}\)</td><td>0</td><td class="pendiente">pendiente</td></tr>
     </tbody>
   </table>

@@ -32,9 +32,9 @@
     <h1>Control de Posición de un Motor de CC</h1>
     <nav class="marcadores" aria-label="Apartados de la práctica">
       <a href="#enunciado">Enunciado</a>
-      <a href="#motor"><span>1</span>Identificación del sistema</a>
-      <a href="#diseno"><span>2</span>Diseño del controlador</a>
-      <a href="#implementacion"><span>3</span>Validación experimental</a>
+      <a href="#motor">Identificación del sistema</a>
+      <a href="#diseno">Diseño del controlador</a>
+      <a href="#implementacion">Validación experimental</a>
     </nav>
   </div>
 </section>
@@ -71,7 +71,7 @@
       la velocidad angular del motor con la tensión aplicada, y validar el modelo mediante un nuevo ensayo.
       A partir de este modelo, deducir la función de transferencia correspondiente a la posición angular del motor.</li>
       <li><strong>Diseño del controlador.</strong> Diseñar un controlador de posición del motor que proporcione una sobreoscilación
-      del 10&nbsp;%, un tiempo de establecimiento de 0,5&nbsp;s y error nulo en régimen permanente ante referencias
+      del 10&nbsp;%, un tiempo de establecimiento de 0.5&nbsp;s y error nulo en régimen permanente ante referencias
       constantes.</li>
       <li><strong>Implementación y validación.</strong> Implementar el controlador en Simulink y validar
       experimentalmente el cumplimiento de las especificaciones de diseño.</li>
@@ -114,8 +114,8 @@
 
   <div class="ecuacion">
   \begin{align}
-    K &= \frac{\Delta\omega(t)}{\Delta e_a(t)} = 1{,}306\\
-    \tau &= t_{63,2\%} - t_0 = 0{,}07\ \text{s}
+    K &= \frac{\Delta\omega(t)}{\Delta e_a(t)} = 1.306\\
+    \tau &= t_{63.2\%} - t_0 = 0.07\ \text{s}
   \end{align}
   </div>
  
@@ -123,7 +123,7 @@
 
   <div class="ecuacion">
   \begin{equation}
-    G_w(s) = \frac{\Delta\Omega(s)}{\Delta E_a(s)} = \frac{1{,}306}{0{,}07\, s + 1}
+    G_w(s) = \frac{\Delta\Omega(s)}{\Delta E_a(s)} = \frac{1.306}{0.07\, s + 1}
   \end{equation}
   </div>
 
@@ -143,7 +143,7 @@
 
   <div class="ecuacion">
   \begin{equation}
-    G_p(s) =  \frac{K}{s\,(\tau\, s + 1)} = \frac{1{,}306}{s\,(0{,}07\, s + 1)}
+    G_p(s) =  \frac{K}{s\,(\tau\, s + 1)} = \frac{1.306}{s\,(0.07\, s + 1)}
     \label{eq:Gp}
   \end{equation}
   </div>
@@ -158,7 +158,7 @@
   <div class="enunciado">
     <ul>
       <li>Sobreoscilación máxima: \(M_p = 10\,\%\)</li>
-      <li>Tiempo de establecimiento (criterio del 2&nbsp;%): \(t_s = 0{,}5\) s</li>
+      <li>Tiempo de establecimiento (criterio del 2&nbsp;%): \(t_s = 0.5\) s</li>
       <li>Error en régimen permanente nulo ante referencias constantes: \(e_{ss} = 0\)</li>
     </ul>
   </div>
@@ -179,25 +179,25 @@
   <div class="ecuacion">
   \begin{equation*}
     \begin{aligned}
-      M_p &= e^{-\xi_0\pi/\sqrt{1-\xi_0^2}} = 0{,}1 \\
-      t_s &= \frac{4}{\sigma_0} = 0{,}5\ \text{s}
+      M_p &= e^{-\xi_0\pi/\sqrt{1-\xi_0^2}} = 0.1 \\
+      t_s &= \frac{4}{\sigma_0} = 0.5\ \text{s}
     \end{aligned}
     \quad\Longrightarrow\quad
     \left\{
     \begin{aligned}
-      \xi_0 &= 0{,}5912 \\
+      \xi_0 &= 0.5912 \\
       \sigma_0 &= 8\ \text{s}^{-1} \\
-      \omega_0 &= \frac{\sigma_0}{\xi_0} = 13{,}53\ \text{rad/s}
+      \omega_0 &= \frac{\sigma_0}{\xi_0} = 13.53\ \text{rad/s}
     \end{aligned}
     \right.
   \end{equation*}
   </div>
 
-  <p>Por tanto, los polos de lazo cerrado deseados son \(s_{1,2} = -8 \pm 10{,}92\,j\), y la ecuación
+  <p>Por tanto, los polos de lazo cerrado deseados son \(s_{1,2} = -8 \pm 10.92\,j\), y la ecuación
   característica de lazo cerrado deseada es:</p>
   <div class="ecuacion">
   \begin{equation}
-    s^2 + 2\xi_0\omega_0\, s + \omega_0^2 = s^2 + 16\,s + 183{,}14 = 0
+    s^2 + 2\xi_0\omega_0\, s + \omega_0^2 = s^2 + 16\,s + 183.14 = 0
     \label{eq:deseada}
   \end{equation}
   </div>
@@ -234,10 +234,10 @@
     \begin{align}
       &\frac{1}{T_f} = 2\xi_0\omega_0
         \quad\Longrightarrow\quad
-        T_f = \frac{1}{2\xi_0\omega_0} = 0{,}0625\ \text{s} \\
+        T_f = \frac{1}{2\xi_0\omega_0} = 0.0625\ \text{s} \\
       &\frac{K K_c}{T_f} = \omega_0^2
         \quad\Longrightarrow\quad
-        K_c = \frac{T_f\,\omega_0^2}{K} = 8{,}76
+        K_c = \frac{T_f\,\omega_0^2}{K} = 8.76
     \end{align}
     </div>
 
@@ -245,13 +245,13 @@
 
   <div class="ecuacion">
   \begin{equation}
-    G_c(s) = 8{,}76\,\frac{0{,}07\, s + 1}{0{,}0625\, s + 1} 
+    G_c(s) = 8.76\,\frac{0.07\, s + 1}{0.0625\, s + 1} 
     \quad\Longrightarrow\quad
     \left\{
     \begin{aligned}
-      K_p &= 8{,}76 \\
-      K_d &= 0{,}0657 \\
-      T_f &= 0{,}0625\ \text{s}
+      K_p &= 8.76 \\
+      K_d &= 0.0657 \\
+      T_f &= 0.0625\ \text{s}
     \end{aligned}
     \right.
     \label{eq:Gc_num}
@@ -282,8 +282,8 @@ Como se puede observar, pese a que el tiempo de pico y de subida aumentan en el 
   <table>
     <thead><tr><th>Característica</th><th>Especificación</th><th>Sin saturación</th><th>Con saturación</th></tr></thead>
     <tbody>
-      <tr><td>Tiempo de establecimiento \(t_s\) (2&nbsp;%)</td><td>0,5 s</td><td>0,4383 s</td><td>0,4240 s</td></tr>
-      <tr><td>Sobreoscilación \(M_p\)</td><td>10 %</td><td>9,99 %</td><td>4,72 %</td></tr>
+      <tr><td>Tiempo de establecimiento \(t_s\) (2&nbsp;%)</td><td>0.5 s</td><td>0.4383 s</td><td>0.4240 s</td></tr>
+      <tr><td>Sobreoscilación \(M_p\)</td><td>10 %</td><td>9.99 %</td><td>4.72 %</td></tr>
     </tbody>
   </table>
   </div>
@@ -311,8 +311,8 @@ Como se puede observar, pese a que el tiempo de pico y de subida aumentan en el 
   <table>
     <thead><tr><th>Característica</th><th>Especificación</th><th>Sistema real</th></tr></thead>
     <tbody>
-      <tr><td>Tiempo de establecimiento \(t_s\) (2&nbsp;%)</td><td>0,5 s</td><td>0,945 s</td></tr>
-      <tr><td>Sobreoscilación \(M_p\)</td><td>10 %</td><td>3,98 %</td></tr>
+      <tr><td>Tiempo de establecimiento \(t_s\) (2&nbsp;%)</td><td>0.5 s</td><td>0.945 s</td></tr>
+      <tr><td>Sobreoscilación \(M_p\)</td><td>10 %</td><td>3.98 %</td></tr>
     </tbody>
   </table>
   </div>

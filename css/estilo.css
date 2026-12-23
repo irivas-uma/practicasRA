@@ -302,6 +302,7 @@ a.tarjeta:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 3
   color: #fff;
   font-size: 1.05rem;
 }
+body:not(.tema-morado) .bloque > h2 .num { background: #003366; }  /* números de apartado en azul UMA en la práctica del motor */
 .bloque h3 { color: var(--azul); font-size: 1.15rem; margin: 1.8rem 0 .6rem; }
 .bloque p { margin: 0 0 1rem; }
 ol, ul { padding-left: 1.4rem; }

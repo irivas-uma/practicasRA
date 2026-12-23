@@ -83,10 +83,9 @@
   hasta que la temperatura se estabiliza en torno al punto de operación y, en el instante \(t = 1000\) s, se
   introduce un escalón del 10&nbsp;% de amplitud.</p>
 
-  <div class="hueco" role="img" aria-label="Hueco para gráfica">
-    <strong>Hueco para gráfica de MATLAB</strong>
-    Ensayo de identificación: potencia aplicada y temperatura medida
-  </div>
+  <figure>
+    <img src="img/identificacion_tclab.png" alt="Ensayo de identificación de la TCLab: potencia aplicada y temperatura medida">
+  </figure>
 
   <p>A partir de la gráfica obtenida, se identifica el modelo del sistema térmico en torno al punto de
   operación como una función de transferencia de primer orden:</p>
@@ -132,10 +131,9 @@
   <p>Para validar el modelo identificado se realiza un nuevo ensayo sobre la plataforma. 
     La siguiente gráfica muestra la temperatura medida de ambos ensayos (el de identificación y el de validación) frente a la respuesta del modelo identificado.</p>
 
-  <div class="hueco" role="img" aria-label="Hueco para gráfica">
-    <strong>Hueco para gráfica de MATLAB</strong>
-    Ensayo de validación: temperatura medida frente a la respuesta del modelo identificado
-  </div>
+  <figure>
+    <img src="img/validacion_TCLab.png" alt="Validación del modelo de la TCLab: temperatura medida en los ensayos de identificación y validación frente a la respuesta del modelo identificado">
+  </figure>
 </section>
 
 <section class="bloque" id="diseno">
@@ -214,62 +212,41 @@
   <h3>Verificación del cumplimiento de las especificaciones</h3>
 
   <p>Las siguientes figuras muestran la respuesta simulada del sistema en lazo cerrado ante un escalón de
-  referencia (izquierda) y la señal de actuación aplicada al calentador (derecha). En estas gráficas se compara
-  el resultado de la simulación en el caso ideal, sin limitación de la señal de control, junto con el caso
-  real, en el que se limita la potencia del calentador entre el 0 y el 100&nbsp;%.</p>
+  referencia (izquierda) y la señal de actuación aplicada al calentador (derecha). </p>
 
   <div class="figuras-pareja">
-    <div class="hueco" role="img" aria-label="Hueco para gráfica">
-      <strong>Hueco para gráfica de MATLAB</strong>
-      Respuesta simulada del sistema controlado, con y sin saturación
-    </div>
-    <div class="hueco" role="img" aria-label="Hueco para gráfica">
-      <strong>Hueco para gráfica de MATLAB</strong>
-      Señal de actuación, con y sin saturación (0–100&nbsp;%)
-    </div>
+    <figure>
+      <img src="img/simulacionControlTCLab.png" alt="Respuesta simulada del sistema controlado, con y sin saturación">
+    </figure>
+    <figure>
+      <img src="img/simulacion_controlTCLab_actuacion.png" alt="Señal de actuación simulada, con y sin saturación (0–100 %)">
+    </figure>
   </div>
 
-  <p>La siguiente tabla muestra los valores de las características de la respuesta simulada en ambos casos.</p>
 
-  <div class="tabla-wrap">
-  <table>
-    <thead><tr><th>Característica</th><th>Especificación</th><th>Sin saturación</th><th>Con saturación</th></tr></thead>
-    <tbody>
-      <tr><td>Constante de tiempo \(\tau_{bc}\)</td><td>\(0.6\,\tau\)</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
-      <tr><td>Error en régimen permanente \(e_{ss}\)</td><td>0</td><td class="pendiente">pendiente</td><td class="pendiente">pendiente</td></tr>
-    </tbody>
-  </table>
-  </div>
 </section>
 
 <section class="bloque" id="implementacion">
   <h2><span class="num">3</span>Validación experimental</h2>
 
   <p>Las siguientes gráficas muestran los resultados obtenidos en la validación experimental del controlador en
-  la plataforma TCLab.</p>
+  la plataforma TCLab. La constante de tiempo del sistema real es de 138.5 segundos. </p>
+  
+  <p>En la gráfica también se muestra como reacciona el controlador ante perturbaciones externas. 
+  Alrededor del segundo 2000 se ha enfriado el transistor con la ayuda de un pequeño ventilador. 
+  Como se puede observar, el controlador es capaz de mantener la temperatura deseada, 
+  aunque la respuesta no sigue la dinámica deseada. Esto se debe a que en la función de transferencia entre la salida y la perturbación no se cancela el polo de la planta.</p>
 
-  <div class="figuras-pareja">
-    <div class="hueco" role="img" aria-label="Hueco para gráfica">
-      <strong>Hueco para gráfica de MATLAB</strong>
-      Temperatura medida frente a la referencia
-    </div>
-    <div class="hueco" role="img" aria-label="Hueco para gráfica">
-      <strong>Hueco para gráfica de MATLAB</strong>
-      Potencia aplicada al calentador
-    </div>
+  <div class="figuras-pareja misma-altura">
+    <figure style="flex: 1.180 1 0">
+      <img src="img/validacion_controlTCLab.png" alt="Temperatura medida en la TCLab frente a la referencia, con la zona de la perturbación sombreada">
+    </figure>
+    <figure style="flex: 1.333 1 0">
+      <img src="img/validacion_controlTCLab_actuacion.png" alt="Potencia aplicada al calentador de la TCLab">
+    </figure>
   </div>
 
-  <p>La siguiente tabla muestra los valores de las características de la respuesta obtenida en el sistema real.</p>
-
-  <div class="tabla-wrap">
-  <table>
-    <thead><tr><th>Característica</th><th>Especificación</th><th>Sistema real</th></tr></thead>
-    <tbody>
-      <tr><td>Constante de tiempo \(\tau_{bc}\)</td><td>\(0.6\,\tau\)</td><td class="pendiente">pendiente</td></tr>
-      <tr><td>Error en régimen permanente \(e_{ss}\)</td><td>0</td><td class="pendiente">pendiente</td></tr>
-    </tbody>
-  </table>
-  </div>
+  
 </section>
 
   </main>

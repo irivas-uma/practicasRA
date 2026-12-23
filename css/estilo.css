@@ -353,8 +353,12 @@ figcaption { font-size: .9rem; color: var(--texto-suave); margin-top: .5rem; }
 }
 .figuras-pareja figure { margin: 0; }
 .figuras-pareja img { width: 100%; height: auto; }
+/* Pareja con la misma altura: flex en cada <figure> = ancho/alto de su imagen */
+.figuras-pareja.misma-altura { display: flex; align-items: flex-start; }
+.figuras-pareja.misma-altura figure { min-width: 0; }
 @media (max-width: 480px) {
   .figuras-pareja { grid-template-columns: 1fr; }
+  .figuras-pareja.misma-altura { flex-direction: column; }
 }
 
 .hueco {
